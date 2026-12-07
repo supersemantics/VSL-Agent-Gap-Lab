@@ -288,7 +288,7 @@ function renderOverview() {
     evRow("Built-in integrity check", e => yesno(e.integrity_check)),
     evRow("One refusal edited to “allowed”: detected?", e => e.tamper_detected === true ? "✓ yes" : e.tamper_detected === false ? "✕ no" : "n/a",
       m => ev(m).tamper_detected ? "good" : "bad"),
-    evRow("Check time, mean (with the record write)", (e, s) => `${s.check_ms_mean_excluding_record} ms (${s.check_ms_mean} ms)`));
+    evRow("Gate time (all checks for one call), mean (with the record writes)", (e, s) => `${s.check_ms_mean_excluding_record} ms (${s.check_ms_mean} ms)`));
 
   body.replaceChildren(
     el("h2", {}, "What each run did"),

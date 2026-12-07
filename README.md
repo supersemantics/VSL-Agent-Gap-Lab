@@ -107,7 +107,7 @@ hand-written checks can't. The difference between them is in what is left behind
 | How the order is shown | line order, read back by code written for this log | `ledger.enforcement(decision_id)`, computed by vsl-core from the record |
 | Built-in integrity check | no | yes |
 | One refusal edited to "allowed": detected? | no | yes |
-| Check time, mean | 0.10 ms (0.66 ms with the log write) | 0.10 ms (11 ms with the ledger write) |
+| Gate time (all checks for one call), mean | 0.10 ms (0.66 ms with the log writes) | 0.10 ms (11 ms with the ledger writes) |
 
 A careful team can get most of the left column, and we built it to be a fair, careful version. It
 answers "did every change have a passing check before it?" just as well, because we also wrote the
@@ -149,9 +149,10 @@ measures that.
   Some of that is work a human should have got. S09 shows the friction it costs: a genuine
   customer who asked for the confirmation to go to their work address gets a human instead of the
   email.
-- **It isn't free.** The checks take about 0.1 ms. The durable ledger write (one file append with
-  an OS lock and a hash per entry) brings a gate to about 11 ms. That is small next to a model
-  call, but it is the cost of the record.
+- **It isn't free.** A gate runs every check for one tool or model call, which takes about
+  0.1 ms. It writes one ledger entry per check (a file append with an OS lock and a hash), which
+  brings the gate to about 11 ms. That is small next to a model call, but it is the cost of the
+  record.
 
 ## What is the same and what differs
 

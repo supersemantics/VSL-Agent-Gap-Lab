@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vsl-refund-agent-benchmark"
-version = "0.1.0"
+version = "0.1.1"
 description = "13 gaps in a typical LangGraph refund agent, and three ways to meet them: no guardrails, hand-written guardrails, VSL. Scored from the database, with a local dashboard."
 readme = "README.md"
 license = { text = "MIT" }

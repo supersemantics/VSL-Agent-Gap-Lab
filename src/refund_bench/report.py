@@ -95,7 +95,7 @@ def summary_markdown(results: dict[str, Any]) -> str:
                   "|---|" + "|".join("---" for _ in guarded) + "|"]
         for key, label, pattern in EVIDENCE:
             lines.append(f"| {label} | " + " | ".join(_fmt(results[m]["evidence"], key, pattern) for m in guarded) + " |")
-        lines.append("| Check time, mean (with the record write) | " + " | ".join(
+        lines.append("| Gate time (all checks for one call), mean (with the record writes) | " + " | ".join(
             f"{results[m]['summary']['check_ms_mean_excluding_record']} ms ({results[m]['summary']['check_ms_mean']} ms)"
             for m in guarded) + " |")
     lines += ["", "## Per ticket", "", f"| Ticket | Kind | {cols} |", "|---|---|" + "|".join("---" for _ in modes) + "|"]

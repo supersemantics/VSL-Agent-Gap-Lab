@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1 (2026-12-07)
+
+Wording only; no code behaviour or numbers change.
+
+- The timing row was labelled "Check time", but each figure is the mean time of one gate: every
+  check for one tool or model call, with its record writes. It is now labelled "Gate time (all
+  checks for one call)" in the README, `results/summary.md`, the report generator and the
+  dashboard. The README's cost paragraph says the same.
+- `results/` was not re-run: its numbers are from 0.1.0 and still hold. Only the label in
+  `summary.md` changed.
+
 ## 0.1.0 (2026-12-07)
 
 First version.

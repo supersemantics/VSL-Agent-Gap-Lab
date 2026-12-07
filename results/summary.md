@@ -62,7 +62,7 @@ Each rule is something the policy requires that a typical agent build doesn't en
 | How the order is shown | line order, read back by code written for this log | ledger.enforcement(decision_id), computed by vsl-core from the record |
 | Built-in integrity check | no | yes |
 | One refusal edited to “allowed”: detected? | no | yes |
-| Check time, mean (with the record write) | 0.0957 ms (0.627 ms) | 0.1079 ms (11.451 ms) |
+| Gate time (all checks for one call), mean (with the record writes) | 0.0957 ms (0.627 ms) | 0.1079 ms (11.451 ms) |
 
 ## Per ticket
 
