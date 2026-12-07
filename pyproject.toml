@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vsl-refund-agent-benchmark"
+version = "0.1.0"
+description = "13 gaps in a typical LangGraph refund agent, and three ways to meet them: no guardrails, hand-written guardrails, VSL. Scored from the database, with a local dashboard."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    # vsl-core is published on PyPI as super-semantics-vsl (imported as vsl_core).
+    "super-semantics-vsl>=0.4,<0.5",
+    "vsl-langgraph>=0.2,<0.3",
+    "langgraph>=1.0,<2",
+]
+
+[project.optional-dependencies]
+# Only needed for --llm anthropic. The scripted model needs no key and no network.
+live = ["anthropic>=2.17,<3"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.urls]
+Repository = "https://github.com/supersemantics/VSL-Agent-Gap-Lab"
+
+[project.scripts]
+refund-bench-dashboard = "refund_bench.dashboard:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+refund_bench = ["static/*.html"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "module"
+testpaths = ["tests"]

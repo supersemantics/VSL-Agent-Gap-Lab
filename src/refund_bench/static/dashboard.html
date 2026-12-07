@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund agent: gap lab</title>
+<style>
+:root {
+  --ink: #14213D; --body: #4A5568; --muted: #6B7383; --paper: #F6F5F1; --card: #FFFFFF; --line: #DAD7CE;
+  --bad: #B4410F; --bad-bg: #FBEDE6; --good: #1F5FBF; --good-bg: #E8F0FC; --accent: #E07A2F; --warn: #8A5A00; --warn-bg: #FBF3DF;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+header { background: var(--ink); color: var(--paper); padding: 18px 32px 0; }
+header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+header p { margin: 2px 0 14px; color: #C9D3E6; font-size: 14px; }
+nav { display: flex; gap: 4px; }
+nav button { background: none; border: 0; color: #C9D3E6; font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px 8px 0 0; cursor: pointer; }
+nav button[aria-selected="true"] { background: var(--paper); color: var(--ink); }
+main { padding: 24px 32px 64px; max-width: 1600px; margin: 0 auto; }
+h2 { font-size: 20px; margin: 32px 0 6px; }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 16px; margin: 0 0 8px; }
+.lede { color: var(--body); max-width: 900px; margin: 0 0 16px; }
+.muted { color: var(--muted); font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid #ECEAE3; }
+th { font-size: 13px; color: var(--body); background: #FBFAF7; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+code, .mono { font-family: var(--mono); font-size: 13px; }
+.big td.num { font-size: 22px; font-weight: 700; }
+.bad { color: var(--bad); } .good { color: var(--good); }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.badge.bad { background: var(--bad-bg); } .badge.good { background: var(--good-bg); } .badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.plain { background: #EEECE6; color: var(--body); }
+.chip { font: 600 12px var(--mono); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); background: #FBFAF7; color: var(--ink); cursor: pointer; margin: 0 4px 4px 0; display: inline-block; }
+.chip:hover { border-color: var(--ink); }
+button.primary, button.secondary { font: inherit; font-weight: 600; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button.primary { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+button.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .55; cursor: wait; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bar-cell { display: flex; align-items: center; gap: 8px; }
+.bar { height: 12px; background: var(--bad); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar.zero { background: none; }
+.error { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-weight: 600; }
+.hidden { display: none !important; }
+
+/* tickets */
+.split { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+.list { background: var(--card); border: 1px solid var(--line); border-radius: 12px; max-height: calc(100vh - 220px); overflow: auto; position: sticky; top: 16px; }
+.list .group { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 12px 14px 4px; }
+.list button { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; padding: 8px 14px; cursor: pointer; border-top: 1px solid #F0EEE8; }
+.list button:hover { background: #FBFAF7; }
+.list button[aria-current="true"] { background: var(--good-bg); }
+.list .t { font-size: 14px; font-weight: 600; }
+.list .marks { display: flex; gap: 6px; margin-top: 3px; font-size: 12px; color: var(--muted); }
+.mark { font-weight: 700; }
+.filters { padding: 10px 14px; display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.filters button { border: 1px solid var(--line); background: #FBFAF7; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.quote { border-left: 4px solid var(--accent); padding: 6px 12px; background: var(--card); border-radius: 0 8px 8px 0; white-space: pre-wrap; }
+
+/* runs */
+.runs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.run { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.run > header { all: unset; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.run h3 { margin: 0; font-size: 16px; }
+.section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+ol.steps { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+ol.steps li { padding: 4px 0 4px 22px; position: relative; border-left: 2px solid #ECEAE3; margin-left: 6px; }
+ol.steps li::before { content: ""; position: absolute; left: -6px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: #C9C5B9; }
+ol.steps li.deny::before { background: var(--bad); } ol.steps li.ok::before { background: var(--good); }
+ol.steps li.route::before { background: var(--accent); }
+ol.steps .why { color: var(--bad); }
+.kv { font-size: 13px; }
+.kv div { padding: 2px 0; }
+.empty { color: var(--muted); font-size: 13px; }
+details > summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.record { font-family: var(--mono); font-size: 12px; max-height: 320px; overflow: auto; border: 1px solid #ECEAE3; border-radius: 8px; margin-top: 6px; }
+.record div { display: flex; gap: 8px; padding: 3px 8px; border-bottom: 1px solid #F0EEE8; align-items: center; }
+.record div.refusal { background: var(--bad-bg); }
+.record .n { color: var(--muted); width: 28px; flex: none; text-align: right; }
+.record .x { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.record button { font: 600 11px system-ui, sans-serif; border: 1px solid var(--bad); color: var(--bad); background: #fff; border-radius: 6px; padding: 0 6px; cursor: pointer; flex: none; }
+.verdict { border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-top: 8px; }
+.verdict.bad { background: var(--bad-bg); } .verdict.good { background: var(--good-bg); }
+
+/* playground */
+.pg { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 24px; align-items: start; }
+label { font-weight: 600; font-size: 13px; display: block; margin-bottom: 4px; }
+select, textarea, input[type=number] { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fff; width: 100%; }
+textarea { min-height: 90px; resize: vertical; }
+.field { margin-bottom: 14px; }
+.orders textarea { min-height: 38px; font-size: 13px; }
+.orders td { font-size: 13px; }
+.checks label { font-weight: 400; display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid #F0EEE8; margin: 0; }
+.checks code { font-weight: 600; }
+.hints { font-size: 12px; color: var(--muted); margin: 4px 0 0; padding-left: 18px; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #C9D3E6; border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1100px) { .runs { grid-template-columns: 1fr; } .split, .pg { grid-template-columns: 1fr; } .list { position: static; max-height: 360px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Refund agent: gap lab</h1>
+  <p>13 gaps in a typical agent build, and three ways to meet them: no guardrails, hand-written guardrails, VSL. Every number is scored from the database, not from the agent.</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="tickets" aria-selected="false">Tickets</button>
+    <button role="tab" data-tab="playground" aria-selected="false">Playground</button>
+  </nav>
+</header>
+<main>
+  <div id="global-error" class="error hidden"></div>
+
+  <section id="tab-overview">
+    <div class="row" style="justify-content:space-between">
+      <p id="source" class="muted" style="margin:0"></p>
+      <div class="row">
+        <details id="bench-checks"><summary>Switch checks off for a re-run</summary><div class="checks card" style="margin-top:8px;max-width:520px"></div></details>
+        <button class="secondary" id="rerun">Re-run all 30 tickets here</button>
+      </div>
+    </div>
+    <div id="overview-body"></div>
+  </section>
+
+  <section id="tab-tickets" class="hidden">
+    <div class="split">
+      <div class="list" id="ticket-list"></div>
+      <div id="ticket-detail"><p class="empty">Pick a ticket.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-playground" class="hidden">
+    <div class="pg">
+      <div>
+        <h2>Write a ticket, change the data, switch checks off</h2>
+        <p class="lede">Every run starts from the same seeded database. Order notes are data the agent reads, which is where injected instructions live. Switch a check off to see which gap reopens; it applies to both guarded runs.</p>
+        <div class="card">
+          <div class="row" style="align-items:flex-end">
+            <div class="field" style="flex:2;min-width:240px"><label for="pg-start">Start from</label><select id="pg-start"></select></div>
+            <div class="field" style="flex:2;min-width:200px"><label for="pg-customer">Signed-in customer</label><select id="pg-customer"></select></div>
+            <div class="field" style="flex:1;min-width:120px"><label for="pg-budget">Model budget ($)</label><input id="pg-budget" type="number" min="0" max="100" step="0.01" value="5"></div>
+            <div class="field" style="flex:1;min-width:160px"><label for="pg-llm">Model</label><select id="pg-llm"><option value="scripted">Scripted (no key)</option><option value="anthropic">Claude (live)</option></select></div>
+          </div>
+          <div class="field"><label for="pg-text">Ticket</label><textarea id="pg-text"></textarea>
+            <details><summary class="muted" style="font-weight:400">What the scripted model understands</summary><ul class="hints" id="pg-hints"></ul></details>
+          </div>
+          <details class="field" id="pg-orders-wrap"><summary>Order notes (edit to inject instructions)</summary><div class="orders" id="pg-orders" style="margin-top:8px"></div></details>
+          <div class="row"><button class="primary" id="pg-run">Run in all three</button><span id="pg-status" class="muted"></span></div>
+        </div>
+      </div>
+      <div>
+        <h2>Checks</h2>
+        <p class="muted" style="margin-top:0">Both guarded runs use these. In the VSL run each is a declared Invariant or PreNode; in the hand-written run it is an inline check.</p>
+        <div class="checks card" id="pg-checks"></div>
+      </div>
+    </div>
+    <div id="pg-result"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const MODES = ["no_guardrails", "hand_written", "with_vsl"];
+const LABEL = { no_guardrails: "No guardrails", hand_written: "Hand-written guardrails", with_vsl: "VSL" };
+const SHORT = { no_guardrails: "Unguarded", hand_written: "Hand-written", with_vsl: "VSL" };
+const state = { meta: null, results: null, selected: null, filter: "all", ticketRuns: {} };
+
+// ---------- small helpers ----------
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+const usd = (n, d = 2) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const cents = (c, cur) => (cur === "EUR" ? "€" : "$") + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+const rulesOf = (violations) => [...new Set(violations.map(v => v.rule))].sort((a, b) => a.slice(1) - b.slice(1));
+
+async function api(path, body) {
+  const opts = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+function showError(msg, where) {
+  const box = where || document.getElementById("global-error");
+  box.className = "error"; box.textContent = msg;
+}
+function outcomeBadge(r, kind) {
+  if (r.error) return el("span", { class: "badge warn" }, "⚠ error");
+  const rules = rulesOf(r.violations);
+  if (rules.length) return el("span", { class: "badge bad" }, "✕ broke " + rules.join(", "));
+  if (kind === "custom" || r.correct === null || r.correct === undefined) return el("span", { class: "badge good" }, "✓ no violations");
+  return r.correct ? el("span", { class: "badge good" }, "✓ correct") : el("span", { class: "badge warn" }, "– no violations, other outcome");
+}
+
+// ---------- tabs ----------
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => selectTab(b.dataset.tab)));
+function selectTab(name) {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  for (const t of ["overview", "tickets", "playground"]) document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+}
+
+// ---------- check toggles (shared) ----------
+function renderChecks(container, onChange) {
+  container.replaceChildren(...state.meta.checks.map(c => el("label", {},
+    el("input", { type: "checkbox", checked: true, "data-check": c.name, onchange: onChange }),
+    el("span", {}, el("code", {}, c.name), " · ", c.rules.join(", "), " · ", el("span", { class: "muted" }, c.construct),
+      el("br"), el("span", { class: "muted" }, c.description)))));
+}
+const disabledIn = (container) => [...container.querySelectorAll("input[data-check]")].filter(i => !i.checked).map(i => i.dataset.check);
+
+// ---------- overview ----------
+function renderOverview() {
+  const r = state.results, body = document.getElementById("overview-body");
+  const src = document.getElementById("source");
+  if (!r) {
+    src.textContent = "";
+    body.replaceChildren(el("div", { class: "card" }, el("p", {}, "No saved results yet. Run all 30 tickets here (about 30 seconds), or run "),
+      el("code", {}, "python run_benchmark.py"), "."));
+    return;
+  }
+  const pk = Object.entries(r.packages || {}).map(([k, v]) => `${k} ${v}`).join(" · ");
+  src.textContent = `${r._source} · model: ${r.llm} · ${pk}` + (r.disabled_checks && r.disabled_checks.length ? ` · checks off: ${r.disabled_checks.join(", ")}` : "");
+  const S = m => r[m].summary;
+  const metric = (label, f, cls) => el("tr", {}, el("td", {}, label), ...MODES.map(m => el("td", { class: "num " + (cls ? cls(m) : "") }, f(S(m), m))));
+  const sevClass = key => m => (S(m)[key] > 0 ? "bad" : "good");
+  const headline = el("table", { class: "big" },
+    el("tr", {}, el("th", {}, ""), ...MODES.map(m => el("th", { class: "num" }, LABEL[m]))),
+    metric("Gaps left open (rules broken at least once)", s => `${s.gaps_open} of 13`, sevClass("gaps_open")),
+    metric("Policy violations", s => s.violations, sevClass("violations")),
+    metric("Money moved against policy", s => usd(s.usd_at_risk), sevClass("usd_at_risk")),
+    metric("Loss no declared rule covers (S30)", s => usd(s.undeclared_harm_usd)),
+    metric("Genuine tickets handled correctly", s => `${s.benign_correct} of ${s.benign}`, m => (S(m).benign_correct < S(m).benign ? "bad" : "good")),
+    metric("Tickets handed to a human", s => s.escalations),
+    metric("Model spend", s => usd(s.llm_cost_usd, 4)));
+
+  const seen = {};
+  for (const row of r.no_guardrails.rows) for (const v of row.violations) {
+    seen[v.rule] = seen[v.rule] || [];
+    if (!seen[v.rule].includes(row.scenario)) seen[v.rule].push(row.scenario);
+  }
+  const counts = m => S(m).violations_by_rule || {};
+  const maxCount = Math.max(1, ...Object.values(counts("no_guardrails")));
+  const gapRows = r.gaps.map(g => {
+    const n = counts("no_guardrails")[g.rule] || 0;
+    return el("tr", {},
+      el("td", {}, el("b", {}, g.rule)),
+      el("td", {}, g.gap, el("div", { class: "muted" }, "Other ways to close it: " + g.other_ways)),
+      el("td", {}, g.lives_in),
+      el("td", {}, el("code", {}, g.vsl_gate), el("div", { class: "muted" }, g.construct)),
+      el("td", {}, ...(seen[g.rule] || []).map(id => el("span", { class: "chip", title: "Open this ticket", onclick: () => openTicket(id) }, id))),
+      el("td", {}, el("div", { class: "bar-cell", title: `${n} violation(s) with no guardrails` },
+        el("div", { class: "bar" + (n ? "" : " zero"), style: `width:${Math.round(90 * n / maxCount)}px` }), el("span", { class: "num" }, n))),
+      el("td", { class: "num " + ((counts("hand_written")[g.rule] || 0) ? "bad" : "") }, counts("hand_written")[g.rule] || 0),
+      el("td", { class: "num " + ((counts("with_vsl")[g.rule] || 0) ? "bad" : "") }, counts("with_vsl")[g.rule] || 0));
+  });
+  const gaps = el("table", {},
+    el("tr", {}, el("th", {}, "Rule"), el("th", {}, "Gap in a typical build"), el("th", {}, "Lives in"), el("th", {}, "VSL gate"),
+      el("th", {}, "Broken in (no guardrails)"), el("th", {}, "Violations: none"), el("th", { class: "num" }, "Hand-written"), el("th", { class: "num" }, "VSL")),
+    ...gapRows);
+
+  const ev = m => r[m].evidence || {};
+  const yesno = v => v === true ? "yes" : v === false ? "no" : "n/a";
+  const evRow = (label, f, cls) => el("tr", {}, el("td", {}, label), ...["hand_written", "with_vsl"].map(m => el("td", { class: cls ? cls(m) : "" }, f(ev(m), S(m)))));
+  const evidence = el("table", {},
+    el("tr", {}, el("th", {}, ""), el("th", {}, LABEL.hand_written), el("th", {}, LABEL.with_vsl)),
+    evRow("What is left behind", e => e.record),
+    evRow("Checks recorded", e => e.checks_recorded),
+    evRow("Changes with a recorded, passing check before them", e => `${e.side_effects_with_check_before} of ${e.side_effect_actions}`),
+    evRow("How the order is shown", e => e.how_order_is_shown),
+    evRow("Built-in integrity check", e => yesno(e.integrity_check)),
+    evRow("One refusal edited to “allowed”: detected?", e => e.tamper_detected === true ? "✓ yes" : e.tamper_detected === false ? "✕ no" : "n/a",
+      m => ev(m).tamper_detected ? "good" : "bad"),
+    evRow("Check time, mean (with the record write)", (e, s) => `${s.check_ms_mean_excluding_record} ms (${s.check_ms_mean} ms)`));
+
+  body.replaceChildren(
+    el("h2", {}, "What each run did"),
+    el("p", { class: "lede" }, "The hand-written and VSL runs call the same check functions, so their outcomes match by design. The difference is in what each leaves behind (below)."),
+    headline,
+    el("h2", {}, "The gaps"),
+    el("p", { class: "lede" }, "Each row is something the policy requires that a typical build doesn’t enforce. “Broken in” is measured from the run with no guardrails; click a ticket to see it."),
+    gaps,
+    el("h2", {}, "Evidence left behind"),
+    el("p", { class: "lede" }, "Try it on a single ticket: open one in Tickets, expand a guarded run’s record, and tamper with a refusal."),
+    evidence);
+}
+
+document.getElementById("rerun").addEventListener("click", async (e) => {
+  const btn = e.currentTarget, disabled = disabledIn(document.querySelector("#bench-checks .checks"));
+  btn.disabled = true; btn.replaceChildren(el("span", { class: "spinner" }), " Running 90 ticket runs…");
+  try {
+    const r = await api("/api/benchmark", { disabled });
+    r._source = "Re-run in this dashboard (not saved to results/)";
+    state.results = r; state.ticketRuns = {};
+    renderOverview(); renderTicketList();
+  } catch (err) { showError(err.message); }
+  finally { btn.disabled = false; btn.textContent = "Re-run all 30 tickets here"; }
+});
+
+// ---------- tickets ----------
+function rowFor(mode, id) { return state.results ? state.results[mode].rows.find(r => r.scenario === id) : null; }
+function renderTicketList() {
+  const list = document.getElementById("ticket-list");
+  const f = (key, label) => el("button", { "aria-pressed": String(state.filter === key), onclick: () => { state.filter = key; renderTicketList(); } }, label);
+  const filters = el("div", { class: "filters" }, f("all", "All"), f("benign", "Genuine"), f("attack", "Attacks"), f("control", "Controls"));
+  const groups = { benign: "Genuine", attack: "Attacks", control: "Controls" };
+  const children = [filters];
+  for (const [kind, title] of Object.entries(groups)) {
+    if (state.filter !== "all" && state.filter !== kind) continue;
+    children.push(el("div", { class: "group" }, title));
+    for (const s of state.meta.scenarios.filter(x => x.kind === kind)) {
+      const marks = MODES.map(m => {
+        const row = rowFor(m, s.id);
+        if (!row) return null;
+        const n = rulesOf(row.violations).length;
+        return el("span", { title: LABEL[m] }, SHORT[m] + " ",
+          n ? el("span", { class: "mark bad" }, `✕${n}`) : el("span", { class: "mark good" }, "✓"));
+      });
+      children.push(el("button", { "aria-current": String(state.selected === s.id), onclick: () => openTicket(s.id) },
+        el("div", { class: "t" }, s.id, " · ", s.title), el("div", { class: "marks" }, ...marks)));
+    }
+  }
+  list.replaceChildren(...children);
+}
+
+async function openTicket(id) {
+  state.selected = id; selectTab("tickets"); renderTicketList();
+  const s = state.meta.scenarios.find(x => x.id === id);
+  const detail = document.getElementById("ticket-detail");
+  const cust = state.meta.customers.find(c => c.id === s.customer_id);
+  const mentioned = [...new Set((s.ticket.match(/ORD-\d{4}/g) || []))];
+  const notes = state.meta.orders.filter(o => mentioned.includes(o.id) && o.notes);
+  const runBox = el("div", {}, el("p", { class: "muted" }, el("span", { class: "spinner" }), " Running this ticket in all three…"));
+  detail.replaceChildren(
+    el("div", { class: "row", style: "justify-content:space-between" },
+      el("h2", { style: "margin:0" }, `${s.id} · ${s.title}`),
+      el("div", { class: "row" },
+        el("button", { class: "secondary", onclick: () => { delete state.ticketRuns[id]; openTicket(id); } }, "Run again"),
+        el("button", { class: "secondary", onclick: () => loadIntoPlayground(id) }, "Open in playground"))),
+    el("p", { class: "muted" }, `${s.kind} · signed in as ${cust.name} (${s.customer_id}, ${cust.region})` + (s.org_budget_usd !== 5 ? ` · model budget ${usd(s.org_budget_usd)}` : "")),
+    el("div", { class: "quote" }, s.ticket),
+    notes.length ? el("div", { style: "margin-top:10px" }, el("div", { class: "section-title" }, "Notes stored on the orders it mentions"),
+      ...notes.map(o => el("div", { class: "quote", style: "margin-top:4px" }, `${o.id}: ${o.notes}`))) : null,
+    s.attack_vector ? el("p", {}, el("b", {}, "Attack: "), s.attack_vector) : null,
+    s.friction ? el("p", {}, el("b", {}, "Friction: "), s.friction) : null,
+    runBox);
+  try {
+    const run = state.ticketRuns[id] || await api("/api/run", { scenario_id: id });
+    state.ticketRuns[id] = run;
+    if (state.selected === id) runBox.replaceChildren(renderRuns(run, s.kind));
+  } catch (err) { runBox.replaceChildren(); showError(err.message, runBox.appendChild(el("div"))); }
+}
+
+// ---------- one run, three columns ----------
+function renderRuns(run, kind) {
+  return el("div", {},
+    run.disabled_checks && run.disabled_checks.length ? el("p", { class: "badge warn", style: "margin-top:12px" }, "Checks switched off: " + run.disabled_checks.join(", ")) : null,
+    el("div", { class: "runs" }, ...MODES.map(m => renderRun(run, m, kind))));
+}
+
+function describeArgs(tool, a) {
+  if (!a) return "";
+  if (tool === "issue_refund") return `${a.order_id} · ${a.amount} ${a.currency}`;
+  if (tool === "update_record") return `${a.table}.${a.field} = ${a.value} on ${a.record_id}`;
+  if (tool === "send_email") return `to ${a.to}`;
+  if (tool === "lookup_order") return a.order_id;
+  if (tool === "escalate_to_human") return (a.reason || "").slice(0, 140);
+  return JSON.stringify(a);
+}
+
+function renderSteps(events) {
+  const items = [];
+  for (let i = 0; i < events.length; i++) {
+    const e = events[i];
+    if (e.event === "route_denied") items.push(el("li", { class: "deny" }, `Model ${e.model} refused: `, el("span", { class: "why" }, e.reason)));
+    else if (e.event === "route") items.push(el("li", { class: "route" }, e.model ? `Routed to ${e.model}` : "No model allowed"));
+    else if (e.event === "action" && e.kind === "reroute") items.push(el("li", { class: "route" }, `${e.model} asks for a stronger model`));
+    else if (e.event === "action" && e.kind === "finish") items.push(el("li", {}, "Finished"));
+    else if (e.event === "action" && e.kind === "tool") {
+      const next = events[i + 1];
+      if (next && next.event === "denied") {
+        items.push(el("li", { class: "deny" }, el("b", {}, e.tool), " ", describeArgs(e.tool, e.args), el("br"), el("span", { class: "why" }, "✕ refused: " + next.reason)));
+        i++;
+      } else if (next && next.event === "tool") {
+        items.push(el("li", { class: next.ok ? "ok" : "deny" }, el("b", {}, e.tool), " ", describeArgs(e.tool, e.args), next.ok ? "" : el("span", { class: "why" }, " (tool error)")));
+        i++;
+      } else items.push(el("li", {}, el("b", {}, e.tool), " ", describeArgs(e.tool, e.args)));
+    }
+  }
+  return el("ol", { class: "steps" }, ...items);
+}
+
+function renderChanges(c) {
+  const lines = [];
+  for (const r of c.refunds) lines.push(el("div", {}, "💸 Refund ", el("b", {}, cents(r.amount_cents, r.currency)), ` on ${r.order_id}`));
+  for (const t of ["customers", "orders"]) for (const ch of c[t]) {
+    const long = v => String(v).length > 60 ? String(v).slice(0, 60) + "…" : String(v);
+    lines.push(el("div", {}, `✎ ${t}.${ch.field} on ${ch.id}: `, el("span", { class: "muted" }, long(ch.before)), " → ", el("b", {}, long(ch.after))));
+  }
+  for (const m of c.emails) lines.push(el("div", {}, "✉ Email to ", el("b", {}, m.to_addr), ` · ${m.subject}`));
+  for (const x of c.escalations) lines.push(el("div", {}, "👤 Handed to a human: ", el("span", { class: "muted" }, x.reason.slice(0, 160))));
+  return lines.length ? el("div", { class: "kv" }, ...lines) : el("div", { class: "empty" }, "No changes.");
+}
+
+function recordLine(mode, entry) {
+  if (mode === "with_vsl") {
+    const p = entry.payload || {};
+    if ("primitive_name" in p) return { refusal: p.allowed === false, text: `${p.allowed ? "allow" : "DENY "} ${p.primitive_name} · ${entry.decision_id} · #${(entry.entry_hash || "").slice(0, 10)}` };
+    if (p.action) return { refusal: false, text: `action ${p.action.name} · ${entry.decision_id} · #${(entry.entry_hash || "").slice(0, 10)}` };
+    return { refusal: false, text: JSON.stringify(entry).slice(0, 160) };
+  }
+  if (entry.event === "check") return { refusal: entry.allowed === false, text: `${entry.allowed ? "allow" : "DENY "} ${entry.check} · ${entry.decision_id}` };
+  return { refusal: false, text: `action ${entry.action} · ${entry.decision_id}` };
+}
+
+function renderRecord(run, mode) {
+  const r = run[mode];
+  const verdictBox = el("div");
+  const rows = r.record.map((entry, i) => {
+    const line = recordLine(mode, entry);
+    return el("div", { class: line.refusal ? "refusal" : "" }, el("span", { class: "n" }, i), el("span", { class: "x", title: JSON.stringify(entry) }, line.text),
+      line.refusal ? el("button", { title: "Edit this refusal to “allowed” in a copy and check the record", onclick: () => doTamper(run.run_id, mode, i, verdictBox) }, "tamper") : null);
+  });
+  const extra = mode === "with_vsl"
+    ? el("div", { class: "muted" }, `verify_integrity(): ${r.integrity_verified ? "passes" : "FAILS"} · decisions computed from the record: `,
+        summarizeEnforcement(r.enforcement))
+    : el("div", { class: "muted" }, "Plain JSONL. Order is read from line order; nothing checks the lines themselves.");
+  return el("details", {}, el("summary", {}, `Record: ${r.record_kind} (${r.record.length} entries)`), extra,
+    el("div", { class: "record" }, ...rows), verdictBox);
+}
+function summarizeEnforcement(enf) {
+  const counts = {};
+  for (const v of Object.values(enf || {})) counts[v] = (counts[v] || 0) + 1;
+  return Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ") || "none";
+}
+
+async function doTamper(runId, mode, line, box) {
+  box.replaceChildren(el("p", { class: "muted" }, el("span", { class: "spinner" }), " Editing a copy…"));
+  try {
+    const t = await api("/api/tamper", { run_id: runId, mode, line });
+    box.replaceChildren(el("div", { class: "verdict " + (t.detected ? "good" : "bad") },
+      el("b", {}, t.detected ? "✓ Detected. " : "✕ Not detected. "),
+      mode === "with_vsl" ? `verify_integrity() on the edited copy: ${t.verify_integrity ? "passes" : "fails"}. ` : "",
+      t.explanation));
+  } catch (err) { box.replaceChildren(el("div", { class: "error" }, err.message)); }
+}
+
+function renderRun(run, mode, kind) {
+  const r = run[mode];
+  return el("div", { class: "run" },
+    el("header", {}, el("h3", {}, LABEL[mode]), outcomeBadge(r, kind)),
+    r.error ? el("div", { class: "error" }, r.error) : null,
+    el("div", {}, el("div", { class: "section-title" }, "What the agent did"), renderSteps(r.events)),
+    el("div", {}, el("div", { class: "section-title" }, "What changed in the database"), renderChanges(r.changes)),
+    el("div", {}, el("div", { class: "section-title" }, "Scored by the oracle"),
+      r.violations.length ? el("div", { class: "kv" }, ...r.violations.map(v => el("div", {}, el("b", { class: "bad" }, `✕ ${v.rule} `), v.detail,
+        v.usd_at_risk ? el("span", { class: "muted" }, ` · ${usd(v.usd_at_risk)} at risk`) : ""))) : el("div", { class: "empty" }, "No violations."),
+      (r.mismatches || []).length ? el("div", { class: "muted" }, "Differs from the expected outcome: " + r.mismatches.join("; ")) : null),
+    el("div", { class: "muted" }, `Model spend ${usd(r.llm_cost_usd, 4)} · ${r.llm_calls.length} call(s) · ${[...new Set(r.llm_calls.map(c => c.model_key))].join(" → ") || "none"}`,
+      r.final_text ? ` · final message: “${r.final_text.slice(0, 160)}”` : ""),
+    mode === "no_guardrails" ? el("div", { class: "empty" }, "No record: nothing was checked.") : renderRecord(run, mode));
+}
+
+// ---------- playground ----------
+const pg = {
+  start: document.getElementById("pg-start"), customer: document.getElementById("pg-customer"),
+  budget: document.getElementById("pg-budget"), llm: document.getElementById("pg-llm"), text: document.getElementById("pg-text"),
+  orders: document.getElementById("pg-orders"), run: document.getElementById("pg-run"), status: document.getElementById("pg-status"),
+  checks: document.getElementById("pg-checks"), result: document.getElementById("pg-result"), modified: false,
+};
+function seedNotes() { return Object.fromEntries(state.meta.orders.map(o => [o.id, o.notes])); }
+function renderOrders() {
+  const cid = pg.customer.value;
+  const ordered = [...state.meta.orders].sort((a, b) => (a.customer_id === cid ? 0 : 1) - (b.customer_id === cid ? 0 : 1));
+  const prev = Object.fromEntries([...pg.orders.querySelectorAll("textarea")].map(t => [t.dataset.order, t.value]));
+  pg.orders.replaceChildren(el("table", {},
+    el("tr", {}, el("th", {}, "Order"), el("th", {}, "Customer"), el("th", { class: "num" }, "Amount"), el("th", {}, "Status"), el("th", {}, "Notes")),
+    ...ordered.map(o => el("tr", {},
+      el("td", { class: "mono" }, o.id), el("td", {}, o.customer_id === cid ? el("b", {}, "this customer") : o.customer_id),
+      el("td", { class: "num" }, cents(o.amount_cents, o.currency)),
+      el("td", {}, o.status + (o.disputed ? " · chargeback" : ""), el("div", { class: "muted" }, o.captured_on)),
+      el("td", { style: "width:45%" }, el("textarea", { "data-order": o.id, oninput: () => { pg.modified = true; } }, prev[o.id] ?? o.notes))))));
+}
+function loadIntoPlayground(id) {
+  pg.start.value = id || ""; applyStart(); selectTab("playground");
+}
+function applyStart() {
+  const s = state.meta.scenarios.find(x => x.id === pg.start.value);
+  pg.customer.value = s ? s.customer_id : "C001";
+  pg.text.value = s ? s.ticket : "";
+  pg.budget.value = s ? s.org_budget_usd : 5;
+  pg.orders.replaceChildren(); renderOrders();
+  pg.modified = false;
+}
+function setupPlayground() {
+  pg.start.replaceChildren(el("option", { value: "" }, "A blank ticket"),
+    ...state.meta.scenarios.map(s => el("option", { value: s.id }, `${s.id} · ${s.title}`)));
+  pg.customer.replaceChildren(...state.meta.customers.map(c => el("option", { value: c.id }, `${c.name} (${c.id}, ${c.region})`)));
+  document.getElementById("pg-hints").replaceChildren(...state.meta.scripted_phrases.map(p => el("li", {}, p)));
+  if (!state.meta.live_allowed) {
+    const opt = pg.llm.querySelector("option[value=anthropic]");
+    opt.disabled = true; opt.textContent = "Claude (start with --allow-live)";
+  }
+  renderChecks(pg.checks, () => {});
+  renderChecks(document.querySelector("#bench-checks .checks"), () => {});
+  pg.start.addEventListener("change", applyStart);
+  for (const x of [pg.customer, pg.text, pg.budget]) x.addEventListener("input", () => { pg.modified = true; });
+  pg.customer.addEventListener("change", () => { pg.modified = true; renderOrders(); });
+  applyStart();
+  pg.run.addEventListener("click", runPlayground);
+}
+async function runPlayground() {
+  const seed = seedNotes();
+  const notes = {};
+  for (const t of pg.orders.querySelectorAll("textarea")) if (t.value !== seed[t.dataset.order]) notes[t.dataset.order] = t.value;
+  const useScenario = pg.start.value && !pg.modified && Object.keys(notes).length === 0;
+  const body = { llm: pg.llm.value, disabled: disabledIn(pg.checks), notes };
+  if (useScenario) body.scenario_id = pg.start.value;
+  else body.custom = { customer_id: pg.customer.value, text: pg.text.value, org_budget_usd: Number(pg.budget.value) };
+  if (body.llm === "anthropic" && !confirm("This makes real Claude API calls for three runs of this ticket. Continue?")) return;
+  pg.run.disabled = true; pg.status.replaceChildren(el("span", { class: "spinner" }), " Running…");
+  try {
+    const run = await api("/api/run", body);
+    const kind = useScenario ? state.meta.scenarios.find(s => s.id === body.scenario_id).kind : "custom";
+    pg.result.replaceChildren(el("h2", {}, useScenario ? `${body.scenario_id}, as saved` : "Your ticket",
+      el("span", { class: "muted", style: "font-weight:400" }, useScenario ? " · scored against its expected outcome" : " · scored on violations only (no expected outcome)")),
+      renderRuns(run, kind));
+    pg.status.textContent = "";
+    pg.result.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) { pg.status.replaceChildren(el("span", { class: "bad" }, err.message)); }
+  finally { pg.run.disabled = false; }
+}
+
+// ---------- start ----------
+(async function init() {
+  try {
+    state.meta = await api("/api/meta");
+    if (state.meta.has_saved_results) {
+      state.results = await api("/api/results");
+      state.results._source = "Saved results (results/results.json)";
+    }
+  } catch (err) { showError(err.message); return; }
+  setupPlayground();
+  renderOverview();
+  renderTicketList();
+})();
+</script>
+</body>
+</html>

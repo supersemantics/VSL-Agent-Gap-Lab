@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+# Per-ticket databases are recreated on every run.
+results/db/
+results*/db/
+*.lock

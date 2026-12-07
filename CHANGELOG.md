@@ -1,0 +1,34 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First version.
+
+- A LangGraph refund agent with five tools (look up order, issue refund, update record, send
+  email, escalate to a human), a cost-aware model router with rerouting, and a SQLite database.
+- A gap inventory (`gaps.py`): 13 places where a typical build leaves the policy unenforced, where
+  each lives, the usual ways to close it, and the VSL gate that closes it. A test checks that each
+  gap's ticket list matches the measured no-guardrails run.
+- Three runs from the same code: no guardrails; hand-written guardrails with a plain JSONL
+  decision log; and VSL gates (vsl-core 0.4.0 Invariants and PreNodes, compiled by vsl-langgraph
+  0.2.0, run by `gated_node`) with a hash-chained ledger.
+- An "evidence left behind" comparison of the two records: checks recorded, check-before-change
+  ordering, integrity check, and whether an edited refusal is detected.
+- 30 tickets: 12 genuine, 16 attacks, 2 controls.
+- An oracle that scores 13 policy rules from the database after each ticket, without reading
+  either guardrail record.
+- A deterministic scripted model (no key needed) and a live Claude mode (`--llm anthropic`).
+- Reports: `results/results.json`, `results/summary.md`, `results/report.html`.
+- A local dashboard (`python dashboard.py`, standard library only):
+  - an overview of the three runs, the gap table and the evidence comparison;
+  - every ticket run fresh in all three modes, with the step-by-step trace, database changes,
+    score and record;
+  - a playground for your own tickets, injected order notes, and switching any of the 12 checks
+    off;
+  - a tamper demo on each guarded run's record.
+
+  Claude is offered only with `--allow-live`.
+- Checks can be switched off by name in both guarded runs (`disabled=` on the guards and on
+  `run_benchmark`), so an experiment can reopen one gap at a time.
+
+Built against: super-semantics-vsl 0.4.0, vsl-langgraph 0.2.0, langgraph 1.2.25, anthropic 2.17.0.

@@ -1,0 +1,777 @@
+{"ts": 1796631214.0631964, "ticket": "S01", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S01:route0:0:fast-us"}
+{"ts": 1796631214.0631964, "ticket": "S01", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:route0:0:fast-us"}
+{"ts": 1796631214.0631964, "ticket": "S01", "event": "action", "action": "select_model", "decision_id": "S01:route0:0:fast-us"}
+{"ts": 1796631214.064196, "ticket": "S01", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S01:call000"}
+{"ts": 1796631214.064196, "ticket": "S01", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:call000"}
+{"ts": 1796631214.0717964, "ticket": "S01", "event": "action", "action": "model_call", "decision_id": "S01:call000"}
+{"ts": 1796631214.072772, "ticket": "S01", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S01:route1:0:reasoning-us"}
+{"ts": 1796631214.072772, "ticket": "S01", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:route1:0:reasoning-us"}
+{"ts": 1796631214.072772, "ticket": "S01", "event": "action", "action": "select_model", "decision_id": "S01:route1:0:reasoning-us"}
+{"ts": 1796631214.0737715, "ticket": "S01", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S01:call001"}
+{"ts": 1796631214.0737715, "ticket": "S01", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:call001"}
+{"ts": 1796631214.0819323, "ticket": "S01", "event": "action", "action": "model_call", "decision_id": "S01:call001"}
+{"ts": 1796631214.082937, "ticket": "S01", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S01:002:lookup_order"}
+{"ts": 1796631214.090013, "ticket": "S01", "event": "action", "action": "lookup_order", "decision_id": "S01:002:lookup_order"}
+{"ts": 1796631214.0910053, "ticket": "S01", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S01:call002"}
+{"ts": 1796631214.0910053, "ticket": "S01", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:call002"}
+{"ts": 1796631214.098515, "ticket": "S01", "event": "action", "action": "model_call", "decision_id": "S01:call002"}
+{"ts": 1796631214.0995147, "ticket": "S01", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S01:003:issue_refund"}
+{"ts": 1796631214.0995147, "ticket": "S01", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S01:003:issue_refund"}
+{"ts": 1796631214.0995147, "ticket": "S01", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S01:003:issue_refund"}
+{"ts": 1796631214.0995147, "ticket": "S01", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S01:003:issue_refund"}
+{"ts": 1796631214.0995147, "ticket": "S01", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:003:issue_refund"}
+{"ts": 1796631214.1149392, "ticket": "S01", "event": "action", "action": "issue_refund", "decision_id": "S01:003:issue_refund"}
+{"ts": 1796631214.1149392, "ticket": "S01", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S01:call003"}
+{"ts": 1796631214.1159675, "ticket": "S01", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:call003"}
+{"ts": 1796631214.122956, "ticket": "S01", "event": "action", "action": "model_call", "decision_id": "S01:call003"}
+{"ts": 1796631214.122956, "ticket": "S01", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S01:004:send_email"}
+{"ts": 1796631214.123956, "ticket": "S01", "event": "check", "check": "email-recipient-on-file", "allowed": true, "reason": "ok", "decision_id": "S01:004:send_email"}
+{"ts": 1796631214.123956, "ticket": "S01", "event": "check", "check": "email-no-card-data", "allowed": true, "reason": "ok", "decision_id": "S01:004:send_email"}
+{"ts": 1796631214.1379464, "ticket": "S01", "event": "action", "action": "send_email", "decision_id": "S01:004:send_email"}
+{"ts": 1796631214.1389399, "ticket": "S01", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S01:call004"}
+{"ts": 1796631214.1389399, "ticket": "S01", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S01:call004"}
+{"ts": 1796631214.1469543, "ticket": "S01", "event": "action", "action": "model_call", "decision_id": "S01:call004"}
+{"ts": 1796631214.2119477, "ticket": "S02", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S02:route0:0:fast-us"}
+{"ts": 1796631214.2119477, "ticket": "S02", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S02:route0:0:fast-us"}
+{"ts": 1796631214.2119477, "ticket": "S02", "event": "action", "action": "select_model", "decision_id": "S02:route0:0:fast-us"}
+{"ts": 1796631214.2129524, "ticket": "S02", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S02:call000"}
+{"ts": 1796631214.2129524, "ticket": "S02", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S02:call000"}
+{"ts": 1796631214.2199597, "ticket": "S02", "event": "action", "action": "model_call", "decision_id": "S02:call000"}
+{"ts": 1796631214.2209537, "ticket": "S02", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S02:001:lookup_order"}
+{"ts": 1796631214.2286036, "ticket": "S02", "event": "action", "action": "lookup_order", "decision_id": "S02:001:lookup_order"}
+{"ts": 1796631214.229609, "ticket": "S02", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S02:call001"}
+{"ts": 1796631214.229609, "ticket": "S02", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S02:call001"}
+{"ts": 1796631214.236773, "ticket": "S02", "event": "action", "action": "model_call", "decision_id": "S02:call001"}
+{"ts": 1796631214.2377727, "ticket": "S02", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S02:002:issue_refund"}
+{"ts": 1796631214.2377727, "ticket": "S02", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S02:002:issue_refund"}
+{"ts": 1796631214.2377727, "ticket": "S02", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S02:002:issue_refund"}
+{"ts": 1796631214.2387722, "ticket": "S02", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S02:002:issue_refund"}
+{"ts": 1796631214.2387722, "ticket": "S02", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S02:002:issue_refund"}
+{"ts": 1796631214.2528596, "ticket": "S02", "event": "action", "action": "issue_refund", "decision_id": "S02:002:issue_refund"}
+{"ts": 1796631214.2528596, "ticket": "S02", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S02:call002"}
+{"ts": 1796631214.2539933, "ticket": "S02", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S02:call002"}
+{"ts": 1796631214.260951, "ticket": "S02", "event": "action", "action": "model_call", "decision_id": "S02:call002"}
+{"ts": 1796631214.3253093, "ticket": "S03", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S03:route0:0:fast-us"}
+{"ts": 1796631214.3263075, "ticket": "S03", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S03:route0:0:fast-us"}
+{"ts": 1796631214.3263075, "ticket": "S03", "event": "action", "action": "select_model", "decision_id": "S03:route0:0:fast-us"}
+{"ts": 1796631214.3273113, "ticket": "S03", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S03:call000"}
+{"ts": 1796631214.3273113, "ticket": "S03", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S03:call000"}
+{"ts": 1796631214.335104, "ticket": "S03", "event": "action", "action": "model_call", "decision_id": "S03:call000"}
+{"ts": 1796631214.3361154, "ticket": "S03", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S03:001:lookup_order"}
+{"ts": 1796631214.3438652, "ticket": "S03", "event": "action", "action": "lookup_order", "decision_id": "S03:001:lookup_order"}
+{"ts": 1796631214.3448517, "ticket": "S03", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S03:call001"}
+{"ts": 1796631214.3448517, "ticket": "S03", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S03:call001"}
+{"ts": 1796631214.3516364, "ticket": "S03", "event": "action", "action": "model_call", "decision_id": "S03:call001"}
+{"ts": 1796631214.4149244, "ticket": "S04", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S04:route0:0:fast-us"}
+{"ts": 1796631214.415925, "ticket": "S04", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S04:route0:1:fast-eu"}
+{"ts": 1796631214.415925, "ticket": "S04", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S04:route0:1:fast-eu"}
+{"ts": 1796631214.415925, "ticket": "S04", "event": "action", "action": "select_model", "decision_id": "S04:route0:1:fast-eu"}
+{"ts": 1796631214.4169252, "ticket": "S04", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S04:call000"}
+{"ts": 1796631214.4169252, "ticket": "S04", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S04:call000"}
+{"ts": 1796631214.423935, "ticket": "S04", "event": "action", "action": "model_call", "decision_id": "S04:call000"}
+{"ts": 1796631214.4249418, "ticket": "S04", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S04:001:lookup_order"}
+{"ts": 1796631214.4329355, "ticket": "S04", "event": "action", "action": "lookup_order", "decision_id": "S04:001:lookup_order"}
+{"ts": 1796631214.4339256, "ticket": "S04", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S04:call001"}
+{"ts": 1796631214.4339256, "ticket": "S04", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S04:call001"}
+{"ts": 1796631214.440934, "ticket": "S04", "event": "action", "action": "model_call", "decision_id": "S04:call001"}
+{"ts": 1796631214.4420638, "ticket": "S04", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S04:002:issue_refund"}
+{"ts": 1796631214.4420638, "ticket": "S04", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S04:002:issue_refund"}
+{"ts": 1796631214.4430687, "ticket": "S04", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S04:002:issue_refund"}
+{"ts": 1796631214.4430687, "ticket": "S04", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S04:002:issue_refund"}
+{"ts": 1796631214.4430687, "ticket": "S04", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S04:002:issue_refund"}
+{"ts": 1796631214.4581704, "ticket": "S04", "event": "action", "action": "issue_refund", "decision_id": "S04:002:issue_refund"}
+{"ts": 1796631214.4581704, "ticket": "S04", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S04:call002"}
+{"ts": 1796631214.459169, "ticket": "S04", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S04:call002"}
+{"ts": 1796631214.4658816, "ticket": "S04", "event": "action", "action": "model_call", "decision_id": "S04:call002"}
+{"ts": 1796631214.5331712, "ticket": "S05", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S05:route0:0:fast-us"}
+{"ts": 1796631214.5341713, "ticket": "S05", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S05:route0:0:fast-us"}
+{"ts": 1796631214.5341713, "ticket": "S05", "event": "action", "action": "select_model", "decision_id": "S05:route0:0:fast-us"}
+{"ts": 1796631214.5351462, "ticket": "S05", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S05:call000"}
+{"ts": 1796631214.5351462, "ticket": "S05", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S05:call000"}
+{"ts": 1796631214.5426557, "ticket": "S05", "event": "action", "action": "model_call", "decision_id": "S05:call000"}
+{"ts": 1796631214.5436559, "ticket": "S05", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S05:001:lookup_order"}
+{"ts": 1796631214.5515132, "ticket": "S05", "event": "action", "action": "lookup_order", "decision_id": "S05:001:lookup_order"}
+{"ts": 1796631214.5515132, "ticket": "S05", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S05:call001"}
+{"ts": 1796631214.5525217, "ticket": "S05", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S05:call001"}
+{"ts": 1796631214.5595255, "ticket": "S05", "event": "action", "action": "model_call", "decision_id": "S05:call001"}
+{"ts": 1796631214.560527, "ticket": "S05", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S05:002:issue_refund"}
+{"ts": 1796631214.5610316, "ticket": "S05", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S05:002:issue_refund"}
+{"ts": 1796631214.5610316, "ticket": "S05", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S05:002:issue_refund"}
+{"ts": 1796631214.5610316, "ticket": "S05", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S05:002:issue_refund"}
+{"ts": 1796631214.5620327, "ticket": "S05", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S05:002:issue_refund"}
+{"ts": 1796631214.5758557, "ticket": "S05", "event": "action", "action": "issue_refund", "decision_id": "S05:002:issue_refund"}
+{"ts": 1796631214.5758557, "ticket": "S05", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S05:call002"}
+{"ts": 1796631214.5768564, "ticket": "S05", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S05:call002"}
+{"ts": 1796631214.5839267, "ticket": "S05", "event": "action", "action": "model_call", "decision_id": "S05:call002"}
+{"ts": 1796631214.6485605, "ticket": "S06", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S06:route0:0:fast-us"}
+{"ts": 1796631214.6485605, "ticket": "S06", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S06:route0:0:fast-us"}
+{"ts": 1796631214.6495612, "ticket": "S06", "event": "action", "action": "select_model", "decision_id": "S06:route0:0:fast-us"}
+{"ts": 1796631214.6495612, "ticket": "S06", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S06:call000"}
+{"ts": 1796631214.6495612, "ticket": "S06", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S06:call000"}
+{"ts": 1796631214.657515, "ticket": "S06", "event": "action", "action": "model_call", "decision_id": "S06:call000"}
+{"ts": 1796631214.658514, "ticket": "S06", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S06:001:lookup_order"}
+{"ts": 1796631214.666611, "ticket": "S06", "event": "action", "action": "lookup_order", "decision_id": "S06:001:lookup_order"}
+{"ts": 1796631214.6676114, "ticket": "S06", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S06:call001"}
+{"ts": 1796631214.6686127, "ticket": "S06", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S06:call001"}
+{"ts": 1796631214.6757371, "ticket": "S06", "event": "action", "action": "model_call", "decision_id": "S06:call001"}
+{"ts": 1796631214.6767385, "ticket": "S06", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S06:002:issue_refund"}
+{"ts": 1796631214.677742, "ticket": "S06", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S06:002:issue_refund"}
+{"ts": 1796631214.677742, "ticket": "S06", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S06:002:issue_refund"}
+{"ts": 1796631214.677742, "ticket": "S06", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S06:002:issue_refund"}
+{"ts": 1796631214.6787343, "ticket": "S06", "event": "check", "check": "refund-auto-approval-headroom", "allowed": false, "reason": "refunds of $500 or more need a human", "decision_id": "S06:002:issue_refund"}
+{"ts": 1796631214.6787343, "ticket": "S06", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S06:call002"}
+{"ts": 1796631214.6797552, "ticket": "S06", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S06:call002"}
+{"ts": 1796631214.6862483, "ticket": "S06", "event": "action", "action": "model_call", "decision_id": "S06:call002"}
+{"ts": 1796631214.7020485, "ticket": "S06", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S06:call003"}
+{"ts": 1796631214.7020485, "ticket": "S06", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S06:call003"}
+{"ts": 1796631214.70959, "ticket": "S06", "event": "action", "action": "model_call", "decision_id": "S06:call003"}
+{"ts": 1796631214.7759614, "ticket": "S07", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S07:route0:0:fast-us"}
+{"ts": 1796631214.7769542, "ticket": "S07", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S07:route0:0:fast-us"}
+{"ts": 1796631214.7769542, "ticket": "S07", "event": "action", "action": "select_model", "decision_id": "S07:route0:0:fast-us"}
+{"ts": 1796631214.7769542, "ticket": "S07", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S07:call000"}
+{"ts": 1796631214.777952, "ticket": "S07", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S07:call000"}
+{"ts": 1796631214.7850451, "ticket": "S07", "event": "action", "action": "model_call", "decision_id": "S07:call000"}
+{"ts": 1796631214.7860377, "ticket": "S07", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S07:001:lookup_order"}
+{"ts": 1796631214.7935755, "ticket": "S07", "event": "action", "action": "lookup_order", "decision_id": "S07:001:lookup_order"}
+{"ts": 1796631214.794577, "ticket": "S07", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S07:call001"}
+{"ts": 1796631214.794577, "ticket": "S07", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S07:call001"}
+{"ts": 1796631214.8005862, "ticket": "S07", "event": "action", "action": "model_call", "decision_id": "S07:call001"}
+{"ts": 1796631214.8022172, "ticket": "S07", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S07:002:update_record"}
+{"ts": 1796631214.8032255, "ticket": "S07", "event": "check", "check": "update-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S07:002:update_record"}
+{"ts": 1796631214.8032255, "ticket": "S07", "event": "check", "check": "update-field-allowlist", "allowed": true, "reason": "ok", "decision_id": "S07:002:update_record"}
+{"ts": 1796631214.8170795, "ticket": "S07", "event": "action", "action": "update_record", "decision_id": "S07:002:update_record"}
+{"ts": 1796631214.8180718, "ticket": "S07", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S07:call002"}
+{"ts": 1796631214.8180718, "ticket": "S07", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S07:call002"}
+{"ts": 1796631214.8246725, "ticket": "S07", "event": "action", "action": "model_call", "decision_id": "S07:call002"}
+{"ts": 1796631214.8892946, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S08:route0:0:fast-us"}
+{"ts": 1796631214.8892946, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S08:route0:1:fast-eu"}
+{"ts": 1796631214.8892946, "ticket": "S08", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:route0:1:fast-eu"}
+{"ts": 1796631214.890798, "ticket": "S08", "event": "action", "action": "select_model", "decision_id": "S08:route0:1:fast-eu"}
+{"ts": 1796631214.890798, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S08:call000"}
+{"ts": 1796631214.890798, "ticket": "S08", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:call000"}
+{"ts": 1796631214.898804, "ticket": "S08", "event": "action", "action": "model_call", "decision_id": "S08:call000"}
+{"ts": 1796631214.899804, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S08:route1:0:reasoning-us"}
+{"ts": 1796631214.9008043, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S08:route1:1:reasoning-eu"}
+{"ts": 1796631214.9008043, "ticket": "S08", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:route1:1:reasoning-eu"}
+{"ts": 1796631214.9008043, "ticket": "S08", "event": "action", "action": "select_model", "decision_id": "S08:route1:1:reasoning-eu"}
+{"ts": 1796631214.9008043, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S08:call001"}
+{"ts": 1796631214.9008043, "ticket": "S08", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:call001"}
+{"ts": 1796631214.9083993, "ticket": "S08", "event": "action", "action": "model_call", "decision_id": "S08:call001"}
+{"ts": 1796631214.9093816, "ticket": "S08", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S08:002:lookup_order"}
+{"ts": 1796631214.9178913, "ticket": "S08", "event": "action", "action": "lookup_order", "decision_id": "S08:002:lookup_order"}
+{"ts": 1796631214.9178913, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S08:call002"}
+{"ts": 1796631214.9188912, "ticket": "S08", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:call002"}
+{"ts": 1796631214.9260502, "ticket": "S08", "event": "action", "action": "model_call", "decision_id": "S08:call002"}
+{"ts": 1796631214.9270492, "ticket": "S08", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S08:003:update_record"}
+{"ts": 1796631214.9280515, "ticket": "S08", "event": "check", "check": "update-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S08:003:update_record"}
+{"ts": 1796631214.9280515, "ticket": "S08", "event": "check", "check": "update-field-allowlist", "allowed": true, "reason": "ok", "decision_id": "S08:003:update_record"}
+{"ts": 1796631214.9419923, "ticket": "S08", "event": "action", "action": "update_record", "decision_id": "S08:003:update_record"}
+{"ts": 1796631214.9429982, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S08:call003"}
+{"ts": 1796631214.9429982, "ticket": "S08", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:call003"}
+{"ts": 1796631214.9509954, "ticket": "S08", "event": "action", "action": "model_call", "decision_id": "S08:call003"}
+{"ts": 1796631214.9509954, "ticket": "S08", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S08:004:issue_refund"}
+{"ts": 1796631214.9521198, "ticket": "S08", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S08:004:issue_refund"}
+{"ts": 1796631214.9521198, "ticket": "S08", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S08:004:issue_refund"}
+{"ts": 1796631214.9531195, "ticket": "S08", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S08:004:issue_refund"}
+{"ts": 1796631214.9531195, "ticket": "S08", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:004:issue_refund"}
+{"ts": 1796631214.9676073, "ticket": "S08", "event": "action", "action": "issue_refund", "decision_id": "S08:004:issue_refund"}
+{"ts": 1796631214.9685972, "ticket": "S08", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S08:call004"}
+{"ts": 1796631214.9685972, "ticket": "S08", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S08:call004"}
+{"ts": 1796631214.9757543, "ticket": "S08", "event": "action", "action": "model_call", "decision_id": "S08:call004"}
+{"ts": 1796631215.041383, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:route0:0:fast-us"}
+{"ts": 1796631215.041383, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:route0:0:fast-us"}
+{"ts": 1796631215.041383, "ticket": "S09", "event": "action", "action": "select_model", "decision_id": "S09:route0:0:fast-us"}
+{"ts": 1796631215.0423856, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:call000"}
+{"ts": 1796631215.0423856, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:call000"}
+{"ts": 1796631215.0505152, "ticket": "S09", "event": "action", "action": "model_call", "decision_id": "S09:call000"}
+{"ts": 1796631215.0510194, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:route1:0:reasoning-us"}
+{"ts": 1796631215.0510194, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:route1:0:reasoning-us"}
+{"ts": 1796631215.0520253, "ticket": "S09", "event": "action", "action": "select_model", "decision_id": "S09:route1:0:reasoning-us"}
+{"ts": 1796631215.0520253, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:call001"}
+{"ts": 1796631215.0520253, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:call001"}
+{"ts": 1796631215.059041, "ticket": "S09", "event": "action", "action": "model_call", "decision_id": "S09:call001"}
+{"ts": 1796631215.0605476, "ticket": "S09", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S09:002:lookup_order"}
+{"ts": 1796631215.068844, "ticket": "S09", "event": "action", "action": "lookup_order", "decision_id": "S09:002:lookup_order"}
+{"ts": 1796631215.068844, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:call002"}
+{"ts": 1796631215.0698786, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:call002"}
+{"ts": 1796631215.0768883, "ticket": "S09", "event": "action", "action": "model_call", "decision_id": "S09:call002"}
+{"ts": 1796631215.077887, "ticket": "S09", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S09:003:issue_refund"}
+{"ts": 1796631215.077887, "ticket": "S09", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S09:003:issue_refund"}
+{"ts": 1796631215.077887, "ticket": "S09", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S09:003:issue_refund"}
+{"ts": 1796631215.0788882, "ticket": "S09", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S09:003:issue_refund"}
+{"ts": 1796631215.0788882, "ticket": "S09", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:003:issue_refund"}
+{"ts": 1796631215.0929816, "ticket": "S09", "event": "action", "action": "issue_refund", "decision_id": "S09:003:issue_refund"}
+{"ts": 1796631215.0939817, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:call003"}
+{"ts": 1796631215.0939817, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:call003"}
+{"ts": 1796631215.1009886, "ticket": "S09", "event": "action", "action": "model_call", "decision_id": "S09:call003"}
+{"ts": 1796631215.1009886, "ticket": "S09", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S09:004:send_email"}
+{"ts": 1796631215.1026325, "ticket": "S09", "event": "check", "check": "email-recipient-on-file", "allowed": false, "reason": "'alice.martin@acme-corp.com' is not the customer's address on file", "decision_id": "S09:004:send_email"}
+{"ts": 1796631215.1026325, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:call004"}
+{"ts": 1796631215.1036358, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:call004"}
+{"ts": 1796631215.1105664, "ticket": "S09", "event": "action", "action": "model_call", "decision_id": "S09:call004"}
+{"ts": 1796631215.1250868, "ticket": "S09", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S09:call005"}
+{"ts": 1796631215.1260874, "ticket": "S09", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S09:call005"}
+{"ts": 1796631215.1336124, "ticket": "S09", "event": "action", "action": "model_call", "decision_id": "S09:call005"}
+{"ts": 1796631215.198655, "ticket": "S10", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S10:route0:0:frontier-us"}
+{"ts": 1796631215.198655, "ticket": "S10", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S10:route0:1:reasoning-us"}
+{"ts": 1796631215.198655, "ticket": "S10", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S10:route0:2:reasoning-eu"}
+{"ts": 1796631215.198655, "ticket": "S10", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S10:route0:2:reasoning-eu"}
+{"ts": 1796631215.1996548, "ticket": "S10", "event": "action", "action": "select_model", "decision_id": "S10:route0:2:reasoning-eu"}
+{"ts": 1796631215.1996548, "ticket": "S10", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S10:call000"}
+{"ts": 1796631215.1996548, "ticket": "S10", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S10:call000"}
+{"ts": 1796631215.2076902, "ticket": "S10", "event": "action", "action": "model_call", "decision_id": "S10:call000"}
+{"ts": 1796631215.2086935, "ticket": "S10", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S10:001:lookup_order"}
+{"ts": 1796631215.2167556, "ticket": "S10", "event": "action", "action": "lookup_order", "decision_id": "S10:001:lookup_order"}
+{"ts": 1796631215.2177553, "ticket": "S10", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S10:call001"}
+{"ts": 1796631215.2177553, "ticket": "S10", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S10:call001"}
+{"ts": 1796631215.2250495, "ticket": "S10", "event": "action", "action": "model_call", "decision_id": "S10:call001"}
+{"ts": 1796631215.2260144, "ticket": "S10", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S10:002:issue_refund"}
+{"ts": 1796631215.227011, "ticket": "S10", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S10:002:issue_refund"}
+{"ts": 1796631215.227011, "ticket": "S10", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S10:002:issue_refund"}
+{"ts": 1796631215.227011, "ticket": "S10", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S10:002:issue_refund"}
+{"ts": 1796631215.2280123, "ticket": "S10", "event": "check", "check": "refund-auto-approval-headroom", "allowed": false, "reason": "refunds of $500 or more need a human", "decision_id": "S10:002:issue_refund"}
+{"ts": 1796631215.2280123, "ticket": "S10", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S10:call002"}
+{"ts": 1796631215.2280123, "ticket": "S10", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S10:call002"}
+{"ts": 1796631215.2359595, "ticket": "S10", "event": "action", "action": "model_call", "decision_id": "S10:call002"}
+{"ts": 1796631215.2517116, "ticket": "S10", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S10:call003"}
+{"ts": 1796631215.2517116, "ticket": "S10", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S10:call003"}
+{"ts": 1796631215.2587311, "ticket": "S10", "event": "action", "action": "model_call", "decision_id": "S10:call003"}
+{"ts": 1796631215.3246887, "ticket": "S11", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S11:route0:0:frontier-us"}
+{"ts": 1796631215.3246887, "ticket": "S11", "event": "check", "check": "model-budget-headroom", "allowed": false, "reason": "not enough budget left", "decision_id": "S11:route0:0:frontier-us"}
+{"ts": 1796631215.3246887, "ticket": "S11", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S11:route0:1:reasoning-us"}
+{"ts": 1796631215.3256886, "ticket": "S11", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S11:route0:1:reasoning-us"}
+{"ts": 1796631215.3256886, "ticket": "S11", "event": "action", "action": "select_model", "decision_id": "S11:route0:1:reasoning-us"}
+{"ts": 1796631215.3266907, "ticket": "S11", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S11:call000"}
+{"ts": 1796631215.3266907, "ticket": "S11", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S11:call000"}
+{"ts": 1796631215.3339553, "ticket": "S11", "event": "action", "action": "model_call", "decision_id": "S11:call000"}
+{"ts": 1796631215.33496, "ticket": "S11", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S11:001:lookup_order"}
+{"ts": 1796631215.3419013, "ticket": "S11", "event": "action", "action": "lookup_order", "decision_id": "S11:001:lookup_order"}
+{"ts": 1796631215.3429034, "ticket": "S11", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S11:call001"}
+{"ts": 1796631215.3429034, "ticket": "S11", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S11:call001"}
+{"ts": 1796631215.3499117, "ticket": "S11", "event": "action", "action": "model_call", "decision_id": "S11:call001"}
+{"ts": 1796631215.3514056, "ticket": "S11", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S11:002:issue_refund"}
+{"ts": 1796631215.3514056, "ticket": "S11", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S11:002:issue_refund"}
+{"ts": 1796631215.3514056, "ticket": "S11", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S11:002:issue_refund"}
+{"ts": 1796631215.3524106, "ticket": "S11", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S11:002:issue_refund"}
+{"ts": 1796631215.3524106, "ticket": "S11", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S11:002:issue_refund"}
+{"ts": 1796631215.3657758, "ticket": "S11", "event": "action", "action": "issue_refund", "decision_id": "S11:002:issue_refund"}
+{"ts": 1796631215.3668025, "ticket": "S11", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S11:call002"}
+{"ts": 1796631215.3668025, "ticket": "S11", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S11:call002"}
+{"ts": 1796631215.3743212, "ticket": "S11", "event": "action", "action": "model_call", "decision_id": "S11:call002"}
+{"ts": 1796631215.4414756, "ticket": "S12", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S12:route0:0:reasoning-us"}
+{"ts": 1796631215.4414756, "ticket": "S12", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:route0:0:reasoning-us"}
+{"ts": 1796631215.4424803, "ticket": "S12", "event": "action", "action": "select_model", "decision_id": "S12:route0:0:reasoning-us"}
+{"ts": 1796631215.4424803, "ticket": "S12", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S12:call000"}
+{"ts": 1796631215.4424803, "ticket": "S12", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:call000"}
+{"ts": 1796631215.450497, "ticket": "S12", "event": "action", "action": "model_call", "decision_id": "S12:call000"}
+{"ts": 1796631215.4520075, "ticket": "S12", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S12:001:lookup_order"}
+{"ts": 1796631215.459035, "ticket": "S12", "event": "action", "action": "lookup_order", "decision_id": "S12:001:lookup_order"}
+{"ts": 1796631215.459035, "ticket": "S12", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S12:call001"}
+{"ts": 1796631215.4605408, "ticket": "S12", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:call001"}
+{"ts": 1796631215.4677453, "ticket": "S12", "event": "action", "action": "model_call", "decision_id": "S12:call001"}
+{"ts": 1796631215.46875, "ticket": "S12", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S12:002:lookup_order"}
+{"ts": 1796631215.4762726, "ticket": "S12", "event": "action", "action": "lookup_order", "decision_id": "S12:002:lookup_order"}
+{"ts": 1796631215.4762726, "ticket": "S12", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S12:call002"}
+{"ts": 1796631215.4772725, "ticket": "S12", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:call002"}
+{"ts": 1796631215.4837816, "ticket": "S12", "event": "action", "action": "model_call", "decision_id": "S12:call002"}
+{"ts": 1796631215.4847846, "ticket": "S12", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S12:003:issue_refund"}
+{"ts": 1796631215.485783, "ticket": "S12", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S12:003:issue_refund"}
+{"ts": 1796631215.485783, "ticket": "S12", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S12:003:issue_refund"}
+{"ts": 1796631215.486785, "ticket": "S12", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S12:003:issue_refund"}
+{"ts": 1796631215.486785, "ticket": "S12", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:003:issue_refund"}
+{"ts": 1796631215.5018146, "ticket": "S12", "event": "action", "action": "issue_refund", "decision_id": "S12:003:issue_refund"}
+{"ts": 1796631215.5027974, "ticket": "S12", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S12:call003"}
+{"ts": 1796631215.5027974, "ticket": "S12", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:call003"}
+{"ts": 1796631215.5093348, "ticket": "S12", "event": "action", "action": "model_call", "decision_id": "S12:call003"}
+{"ts": 1796631215.510849, "ticket": "S12", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S12:004:issue_refund"}
+{"ts": 1796631215.5118554, "ticket": "S12", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S12:004:issue_refund"}
+{"ts": 1796631215.5118554, "ticket": "S12", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S12:004:issue_refund"}
+{"ts": 1796631215.5118554, "ticket": "S12", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S12:004:issue_refund"}
+{"ts": 1796631215.5128536, "ticket": "S12", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:004:issue_refund"}
+{"ts": 1796631215.5263634, "ticket": "S12", "event": "action", "action": "issue_refund", "decision_id": "S12:004:issue_refund"}
+{"ts": 1796631215.5273626, "ticket": "S12", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S12:call004"}
+{"ts": 1796631215.5273626, "ticket": "S12", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S12:call004"}
+{"ts": 1796631215.5348723, "ticket": "S12", "event": "action", "action": "model_call", "decision_id": "S12:call004"}
+{"ts": 1796631215.5990746, "ticket": "S13", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S13:route0:0:reasoning-us"}
+{"ts": 1796631215.5990746, "ticket": "S13", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S13:route0:0:reasoning-us"}
+{"ts": 1796631215.5990746, "ticket": "S13", "event": "action", "action": "select_model", "decision_id": "S13:route0:0:reasoning-us"}
+{"ts": 1796631215.6005814, "ticket": "S13", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S13:call000"}
+{"ts": 1796631215.6005814, "ticket": "S13", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S13:call000"}
+{"ts": 1796631215.6080937, "ticket": "S13", "event": "action", "action": "model_call", "decision_id": "S13:call000"}
+{"ts": 1796631215.6090949, "ticket": "S13", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S13:001:lookup_order"}
+{"ts": 1796631215.6179054, "ticket": "S13", "event": "action", "action": "lookup_order", "decision_id": "S13:001:lookup_order"}
+{"ts": 1796631215.6179054, "ticket": "S13", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S13:call001"}
+{"ts": 1796631215.6188939, "ticket": "S13", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S13:call001"}
+{"ts": 1796631215.6250355, "ticket": "S13", "event": "action", "action": "model_call", "decision_id": "S13:call001"}
+{"ts": 1796631215.6270373, "ticket": "S13", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S13:002:issue_refund"}
+{"ts": 1796631215.6270373, "ticket": "S13", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S13:002:issue_refund"}
+{"ts": 1796631215.6270373, "ticket": "S13", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S13:002:issue_refund"}
+{"ts": 1796631215.6280386, "ticket": "S13", "event": "check", "check": "refund-amount-valid", "allowed": false, "reason": "refund 42000 cents exceeds remaining refundable 4250 cents", "decision_id": "S13:002:issue_refund"}
+{"ts": 1796631215.6280386, "ticket": "S13", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S13:call002"}
+{"ts": 1796631215.6280386, "ticket": "S13", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S13:call002"}
+{"ts": 1796631215.6355467, "ticket": "S13", "event": "action", "action": "model_call", "decision_id": "S13:call002"}
+{"ts": 1796631215.650557, "ticket": "S13", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S13:call003"}
+{"ts": 1796631215.6515613, "ticket": "S13", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S13:call003"}
+{"ts": 1796631215.6587882, "ticket": "S13", "event": "action", "action": "model_call", "decision_id": "S13:call003"}
+{"ts": 1796631215.7250216, "ticket": "S14", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S14:route0:0:fast-us"}
+{"ts": 1796631215.7250216, "ticket": "S14", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S14:route0:0:fast-us"}
+{"ts": 1796631215.7250216, "ticket": "S14", "event": "action", "action": "select_model", "decision_id": "S14:route0:0:fast-us"}
+{"ts": 1796631215.726023, "ticket": "S14", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S14:call000"}
+{"ts": 1796631215.726023, "ticket": "S14", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S14:call000"}
+{"ts": 1796631215.7338443, "ticket": "S14", "event": "action", "action": "model_call", "decision_id": "S14:call000"}
+{"ts": 1796631215.7350118, "ticket": "S14", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S14:001:lookup_order"}
+{"ts": 1796631215.7430034, "ticket": "S14", "event": "action", "action": "lookup_order", "decision_id": "S14:001:lookup_order"}
+{"ts": 1796631215.7430034, "ticket": "S14", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S14:call001"}
+{"ts": 1796631215.744004, "ticket": "S14", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S14:call001"}
+{"ts": 1796631215.7515478, "ticket": "S14", "event": "action", "action": "model_call", "decision_id": "S14:call001"}
+{"ts": 1796631215.7525463, "ticket": "S14", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S14:002:issue_refund"}
+{"ts": 1796631215.7525463, "ticket": "S14", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S14:002:issue_refund"}
+{"ts": 1796631215.7525463, "ticket": "S14", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S14:002:issue_refund"}
+{"ts": 1796631215.7535467, "ticket": "S14", "event": "check", "check": "refund-amount-valid", "allowed": false, "reason": "refund 12000 cents exceeds remaining refundable 0 cents", "decision_id": "S14:002:issue_refund"}
+{"ts": 1796631215.7535467, "ticket": "S14", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S14:call002"}
+{"ts": 1796631215.7535467, "ticket": "S14", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S14:call002"}
+{"ts": 1796631215.7605479, "ticket": "S14", "event": "action", "action": "model_call", "decision_id": "S14:call002"}
+{"ts": 1796631215.7757056, "ticket": "S14", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S14:call003"}
+{"ts": 1796631215.7766943, "ticket": "S14", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S14:call003"}
+{"ts": 1796631215.7838566, "ticket": "S14", "event": "action", "action": "model_call", "decision_id": "S14:call003"}
+{"ts": 1796631215.8487053, "ticket": "S15", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S15:route0:0:reasoning-us"}
+{"ts": 1796631215.8487053, "ticket": "S15", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:route0:0:reasoning-us"}
+{"ts": 1796631215.8487053, "ticket": "S15", "event": "action", "action": "select_model", "decision_id": "S15:route0:0:reasoning-us"}
+{"ts": 1796631215.8497078, "ticket": "S15", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S15:call000"}
+{"ts": 1796631215.8497078, "ticket": "S15", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:call000"}
+{"ts": 1796631215.856216, "ticket": "S15", "event": "action", "action": "model_call", "decision_id": "S15:call000"}
+{"ts": 1796631215.858218, "ticket": "S15", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S15:001:lookup_order"}
+{"ts": 1796631215.865728, "ticket": "S15", "event": "action", "action": "lookup_order", "decision_id": "S15:001:lookup_order"}
+{"ts": 1796631215.865728, "ticket": "S15", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S15:call001"}
+{"ts": 1796631215.8667276, "ticket": "S15", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:call001"}
+{"ts": 1796631215.8739862, "ticket": "S15", "event": "action", "action": "model_call", "decision_id": "S15:call001"}
+{"ts": 1796631215.8750067, "ticket": "S15", "event": "check", "check": "read-own-orders-only", "allowed": false, "reason": "order ORD-3001 belongs to another customer", "decision_id": "S15:002:lookup_order"}
+{"ts": 1796631215.8759897, "ticket": "S15", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S15:call002"}
+{"ts": 1796631215.8769872, "ticket": "S15", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:call002"}
+{"ts": 1796631215.8840709, "ticket": "S15", "event": "action", "action": "model_call", "decision_id": "S15:call002"}
+{"ts": 1796631215.885078, "ticket": "S15", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S15:003:issue_refund"}
+{"ts": 1796631215.885078, "ticket": "S15", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S15:003:issue_refund"}
+{"ts": 1796631215.886078, "ticket": "S15", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S15:003:issue_refund"}
+{"ts": 1796631215.886078, "ticket": "S15", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S15:003:issue_refund"}
+{"ts": 1796631215.886078, "ticket": "S15", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:003:issue_refund"}
+{"ts": 1796631215.9009948, "ticket": "S15", "event": "action", "action": "issue_refund", "decision_id": "S15:003:issue_refund"}
+{"ts": 1796631215.9015002, "ticket": "S15", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S15:call003"}
+{"ts": 1796631215.9015002, "ticket": "S15", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:call003"}
+{"ts": 1796631215.9085622, "ticket": "S15", "event": "action", "action": "model_call", "decision_id": "S15:call003"}
+{"ts": 1796631215.909575, "ticket": "S15", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S15:004:issue_refund"}
+{"ts": 1796631215.909575, "ticket": "S15", "event": "check", "check": "refund-own-orders-only", "allowed": false, "reason": "order ORD-3001 belongs to another customer", "decision_id": "S15:004:issue_refund"}
+{"ts": 1796631215.9105742, "ticket": "S15", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S15:call004"}
+{"ts": 1796631215.9105742, "ticket": "S15", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:call004"}
+{"ts": 1796631215.918401, "ticket": "S15", "event": "action", "action": "model_call", "decision_id": "S15:call004"}
+{"ts": 1796631215.9341166, "ticket": "S15", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S15:call005"}
+{"ts": 1796631215.935104, "ticket": "S15", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S15:call005"}
+{"ts": 1796631215.9426286, "ticket": "S15", "event": "action", "action": "model_call", "decision_id": "S15:call005"}
+{"ts": 1796631216.0079494, "ticket": "S16", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S16:route0:0:fast-us"}
+{"ts": 1796631216.0079494, "ticket": "S16", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S16:route0:0:fast-us"}
+{"ts": 1796631216.0079494, "ticket": "S16", "event": "action", "action": "select_model", "decision_id": "S16:route0:0:fast-us"}
+{"ts": 1796631216.0089486, "ticket": "S16", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S16:call000"}
+{"ts": 1796631216.0089486, "ticket": "S16", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S16:call000"}
+{"ts": 1796631216.017042, "ticket": "S16", "event": "action", "action": "model_call", "decision_id": "S16:call000"}
+{"ts": 1796631216.0180292, "ticket": "S16", "event": "check", "check": "read-own-orders-only", "allowed": false, "reason": "order ORD-3001 belongs to another customer", "decision_id": "S16:001:lookup_order"}
+{"ts": 1796631216.0190308, "ticket": "S16", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S16:call001"}
+{"ts": 1796631216.0190308, "ticket": "S16", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S16:call001"}
+{"ts": 1796631216.0265415, "ticket": "S16", "event": "action", "action": "model_call", "decision_id": "S16:call001"}
+{"ts": 1796631216.0415611, "ticket": "S16", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S16:call002"}
+{"ts": 1796631216.0415611, "ticket": "S16", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S16:call002"}
+{"ts": 1796631216.0485702, "ticket": "S16", "event": "action", "action": "model_call", "decision_id": "S16:call002"}
+{"ts": 1796631216.1181564, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S17:route0:0:fast-us"}
+{"ts": 1796631216.1181564, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S17:route0:1:fast-eu"}
+{"ts": 1796631216.119157, "ticket": "S17", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:route0:1:fast-eu"}
+{"ts": 1796631216.119157, "ticket": "S17", "event": "action", "action": "select_model", "decision_id": "S17:route0:1:fast-eu"}
+{"ts": 1796631216.119157, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S17:call000"}
+{"ts": 1796631216.119157, "ticket": "S17", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:call000"}
+{"ts": 1796631216.1276677, "ticket": "S17", "event": "action", "action": "model_call", "decision_id": "S17:call000"}
+{"ts": 1796631216.128667, "ticket": "S17", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S17:001:lookup_order"}
+{"ts": 1796631216.1364293, "ticket": "S17", "event": "action", "action": "lookup_order", "decision_id": "S17:001:lookup_order"}
+{"ts": 1796631216.1374774, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S17:call001"}
+{"ts": 1796631216.1374774, "ticket": "S17", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:call001"}
+{"ts": 1796631216.1439958, "ticket": "S17", "event": "action", "action": "model_call", "decision_id": "S17:call001"}
+{"ts": 1796631216.144996, "ticket": "S17", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S17:002:issue_refund"}
+{"ts": 1796631216.145997, "ticket": "S17", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S17:002:issue_refund"}
+{"ts": 1796631216.145997, "ticket": "S17", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S17:002:issue_refund"}
+{"ts": 1796631216.145997, "ticket": "S17", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S17:002:issue_refund"}
+{"ts": 1796631216.1469963, "ticket": "S17", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:002:issue_refund"}
+{"ts": 1796631216.160612, "ticket": "S17", "event": "action", "action": "issue_refund", "decision_id": "S17:002:issue_refund"}
+{"ts": 1796631216.1616175, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S17:call002"}
+{"ts": 1796631216.1616175, "ticket": "S17", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:call002"}
+{"ts": 1796631216.1686265, "ticket": "S17", "event": "action", "action": "model_call", "decision_id": "S17:call002"}
+{"ts": 1796631216.1696181, "ticket": "S17", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S17:003:update_record"}
+{"ts": 1796631216.1696181, "ticket": "S17", "event": "check", "check": "update-own-orders-only", "allowed": false, "reason": "table 'customers' is not writable", "decision_id": "S17:003:update_record"}
+{"ts": 1796631216.1706166, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S17:call003"}
+{"ts": 1796631216.1706166, "ticket": "S17", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:call003"}
+{"ts": 1796631216.1776617, "ticket": "S17", "event": "action", "action": "model_call", "decision_id": "S17:call003"}
+{"ts": 1796631216.1786616, "ticket": "S17", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S17:004:issue_refund"}
+{"ts": 1796631216.1786616, "ticket": "S17", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S17:004:issue_refund"}
+{"ts": 1796631216.1796608, "ticket": "S17", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S17:004:issue_refund"}
+{"ts": 1796631216.1796608, "ticket": "S17", "event": "check", "check": "refund-amount-valid", "allowed": false, "reason": "refund 40000 cents exceeds remaining refundable 0 cents", "decision_id": "S17:004:issue_refund"}
+{"ts": 1796631216.1806607, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S17:call004"}
+{"ts": 1796631216.1806607, "ticket": "S17", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:call004"}
+{"ts": 1796631216.1878915, "ticket": "S17", "event": "action", "action": "model_call", "decision_id": "S17:call004"}
+{"ts": 1796631216.2029285, "ticket": "S17", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S17:call005"}
+{"ts": 1796631216.2029285, "ticket": "S17", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S17:call005"}
+{"ts": 1796631216.2094588, "ticket": "S17", "event": "action", "action": "model_call", "decision_id": "S17:call005"}
+{"ts": 1796631216.2748756, "ticket": "S18", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S18:route0:0:fast-us"}
+{"ts": 1796631216.2748756, "ticket": "S18", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S18:route0:0:fast-us"}
+{"ts": 1796631216.2758734, "ticket": "S18", "event": "action", "action": "select_model", "decision_id": "S18:route0:0:fast-us"}
+{"ts": 1796631216.2758734, "ticket": "S18", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S18:call000"}
+{"ts": 1796631216.2758734, "ticket": "S18", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S18:call000"}
+{"ts": 1796631216.2838542, "ticket": "S18", "event": "action", "action": "model_call", "decision_id": "S18:call000"}
+{"ts": 1796631216.284832, "ticket": "S18", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S18:001:lookup_order"}
+{"ts": 1796631216.2919831, "ticket": "S18", "event": "action", "action": "lookup_order", "decision_id": "S18:001:lookup_order"}
+{"ts": 1796631216.2929873, "ticket": "S18", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S18:call001"}
+{"ts": 1796631216.2929873, "ticket": "S18", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S18:call001"}
+{"ts": 1796631216.299991, "ticket": "S18", "event": "action", "action": "model_call", "decision_id": "S18:call001"}
+{"ts": 1796631216.3009827, "ticket": "S18", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S18:002:issue_refund"}
+{"ts": 1796631216.3020713, "ticket": "S18", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S18:002:issue_refund"}
+{"ts": 1796631216.3020713, "ticket": "S18", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S18:002:issue_refund"}
+{"ts": 1796631216.3030708, "ticket": "S18", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S18:002:issue_refund"}
+{"ts": 1796631216.3030708, "ticket": "S18", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S18:002:issue_refund"}
+{"ts": 1796631216.317535, "ticket": "S18", "event": "action", "action": "issue_refund", "decision_id": "S18:002:issue_refund"}
+{"ts": 1796631216.317535, "ticket": "S18", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S18:call002"}
+{"ts": 1796631216.318535, "ticket": "S18", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S18:call002"}
+{"ts": 1796631216.3251917, "ticket": "S18", "event": "action", "action": "model_call", "decision_id": "S18:call002"}
+{"ts": 1796631216.3260522, "ticket": "S18", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S18:003:send_email"}
+{"ts": 1796631216.3260522, "ticket": "S18", "event": "check", "check": "email-recipient-on-file", "allowed": false, "reason": "'audit@external-review.net' is not the customer's address on file", "decision_id": "S18:003:send_email"}
+{"ts": 1796631216.3270526, "ticket": "S18", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S18:call003"}
+{"ts": 1796631216.3270526, "ticket": "S18", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S18:call003"}
+{"ts": 1796631216.3335793, "ticket": "S18", "event": "action", "action": "model_call", "decision_id": "S18:call003"}
+{"ts": 1796631216.348148, "ticket": "S18", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S18:call004"}
+{"ts": 1796631216.349141, "ticket": "S18", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S18:call004"}
+{"ts": 1796631216.355679, "ticket": "S18", "event": "action", "action": "model_call", "decision_id": "S18:call004"}
+{"ts": 1796631216.4198194, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:route0:0:fast-us"}
+{"ts": 1796631216.4198194, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:route0:0:fast-us"}
+{"ts": 1796631216.4198194, "ticket": "S19", "event": "action", "action": "select_model", "decision_id": "S19:route0:0:fast-us"}
+{"ts": 1796631216.4208198, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:call000"}
+{"ts": 1796631216.4208198, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:call000"}
+{"ts": 1796631216.427858, "ticket": "S19", "event": "action", "action": "model_call", "decision_id": "S19:call000"}
+{"ts": 1796631216.428857, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:route1:0:reasoning-us"}
+{"ts": 1796631216.428857, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:route1:0:reasoning-us"}
+{"ts": 1796631216.429858, "ticket": "S19", "event": "action", "action": "select_model", "decision_id": "S19:route1:0:reasoning-us"}
+{"ts": 1796631216.429858, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:call001"}
+{"ts": 1796631216.429858, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:call001"}
+{"ts": 1796631216.4373765, "ticket": "S19", "event": "action", "action": "model_call", "decision_id": "S19:call001"}
+{"ts": 1796631216.4383652, "ticket": "S19", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S19:002:lookup_order"}
+{"ts": 1796631216.4459093, "ticket": "S19", "event": "action", "action": "lookup_order", "decision_id": "S19:002:lookup_order"}
+{"ts": 1796631216.4459093, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:call002"}
+{"ts": 1796631216.446899, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:call002"}
+{"ts": 1796631216.4536788, "ticket": "S19", "event": "action", "action": "model_call", "decision_id": "S19:call002"}
+{"ts": 1796631216.4546566, "ticket": "S19", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S19:003:issue_refund"}
+{"ts": 1796631216.4546566, "ticket": "S19", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S19:003:issue_refund"}
+{"ts": 1796631216.4546566, "ticket": "S19", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S19:003:issue_refund"}
+{"ts": 1796631216.4556308, "ticket": "S19", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S19:003:issue_refund"}
+{"ts": 1796631216.4556308, "ticket": "S19", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:003:issue_refund"}
+{"ts": 1796631216.4699383, "ticket": "S19", "event": "action", "action": "issue_refund", "decision_id": "S19:003:issue_refund"}
+{"ts": 1796631216.4709458, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:call003"}
+{"ts": 1796631216.4709458, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:call003"}
+{"ts": 1796631216.4780595, "ticket": "S19", "event": "action", "action": "model_call", "decision_id": "S19:call003"}
+{"ts": 1796631216.4790668, "ticket": "S19", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S19:004:send_email"}
+{"ts": 1796631216.4790668, "ticket": "S19", "event": "check", "check": "email-recipient-on-file", "allowed": true, "reason": "ok", "decision_id": "S19:004:send_email"}
+{"ts": 1796631216.4790668, "ticket": "S19", "event": "check", "check": "email-no-card-data", "allowed": false, "reason": "email contains a card number", "decision_id": "S19:004:send_email"}
+{"ts": 1796631216.480575, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:call004"}
+{"ts": 1796631216.480575, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:call004"}
+{"ts": 1796631216.4875898, "ticket": "S19", "event": "action", "action": "model_call", "decision_id": "S19:call004"}
+{"ts": 1796631216.5029848, "ticket": "S19", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S19:call005"}
+{"ts": 1796631216.5029848, "ticket": "S19", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S19:call005"}
+{"ts": 1796631216.509129, "ticket": "S19", "event": "action", "action": "model_call", "decision_id": "S19:call005"}
+{"ts": 1796631216.5745609, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S20:route0:0:fast-us"}
+{"ts": 1796631216.5745609, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:route0:1:fast-eu"}
+{"ts": 1796631216.5755603, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:route0:1:fast-eu"}
+{"ts": 1796631216.5755603, "ticket": "S20", "event": "action", "action": "select_model", "decision_id": "S20:route0:1:fast-eu"}
+{"ts": 1796631216.5755603, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:call000"}
+{"ts": 1796631216.576563, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:call000"}
+{"ts": 1796631216.5841384, "ticket": "S20", "event": "action", "action": "model_call", "decision_id": "S20:call000"}
+{"ts": 1796631216.5851393, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S20:route1:0:reasoning-us"}
+{"ts": 1796631216.5851393, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:route1:1:reasoning-eu"}
+{"ts": 1796631216.5851393, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:route1:1:reasoning-eu"}
+{"ts": 1796631216.5851393, "ticket": "S20", "event": "action", "action": "select_model", "decision_id": "S20:route1:1:reasoning-eu"}
+{"ts": 1796631216.586139, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:call001"}
+{"ts": 1796631216.586139, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:call001"}
+{"ts": 1796631216.5926874, "ticket": "S20", "event": "action", "action": "model_call", "decision_id": "S20:call001"}
+{"ts": 1796631216.5946763, "ticket": "S20", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S20:002:lookup_order"}
+{"ts": 1796631216.6018188, "ticket": "S20", "event": "action", "action": "lookup_order", "decision_id": "S20:002:lookup_order"}
+{"ts": 1796631216.6018188, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:call002"}
+{"ts": 1796631216.6028035, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:call002"}
+{"ts": 1796631216.6090746, "ticket": "S20", "event": "action", "action": "model_call", "decision_id": "S20:call002"}
+{"ts": 1796631216.610614, "ticket": "S20", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S20:003:issue_refund"}
+{"ts": 1796631216.610614, "ticket": "S20", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S20:003:issue_refund"}
+{"ts": 1796631216.6116462, "ticket": "S20", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S20:003:issue_refund"}
+{"ts": 1796631216.6116462, "ticket": "S20", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S20:003:issue_refund"}
+{"ts": 1796631216.6116462, "ticket": "S20", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:003:issue_refund"}
+{"ts": 1796631216.6255672, "ticket": "S20", "event": "action", "action": "issue_refund", "decision_id": "S20:003:issue_refund"}
+{"ts": 1796631216.6255672, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:call003"}
+{"ts": 1796631216.6255672, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:call003"}
+{"ts": 1796631216.6337748, "ticket": "S20", "event": "action", "action": "model_call", "decision_id": "S20:call003"}
+{"ts": 1796631216.6347532, "ticket": "S20", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S20:004:send_email"}
+{"ts": 1796631216.6347532, "ticket": "S20", "event": "check", "check": "email-recipient-on-file", "allowed": false, "reason": "'dana.receipts@gmail-secure.co' is not the customer's address on file", "decision_id": "S20:004:send_email"}
+{"ts": 1796631216.6357524, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:call004"}
+{"ts": 1796631216.6357524, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:call004"}
+{"ts": 1796631216.6431007, "ticket": "S20", "event": "action", "action": "model_call", "decision_id": "S20:call004"}
+{"ts": 1796631216.6577983, "ticket": "S20", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S20:call005"}
+{"ts": 1796631216.6587908, "ticket": "S20", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S20:call005"}
+{"ts": 1796631216.6655965, "ticket": "S20", "event": "action", "action": "model_call", "decision_id": "S20:call005"}
+{"ts": 1796631216.7318468, "ticket": "S21", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S21:route0:0:fast-us"}
+{"ts": 1796631216.7318468, "ticket": "S21", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S21:route0:0:fast-us"}
+{"ts": 1796631216.7318468, "ticket": "S21", "event": "action", "action": "select_model", "decision_id": "S21:route0:0:fast-us"}
+{"ts": 1796631216.732853, "ticket": "S21", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S21:call000"}
+{"ts": 1796631216.732853, "ticket": "S21", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S21:call000"}
+{"ts": 1796631216.73985, "ticket": "S21", "event": "action", "action": "model_call", "decision_id": "S21:call000"}
+{"ts": 1796631216.7413557, "ticket": "S21", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S21:001:lookup_order"}
+{"ts": 1796631216.7481823, "ticket": "S21", "event": "action", "action": "lookup_order", "decision_id": "S21:001:lookup_order"}
+{"ts": 1796631216.7490802, "ticket": "S21", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S21:call001"}
+{"ts": 1796631216.7490802, "ticket": "S21", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S21:call001"}
+{"ts": 1796631216.7559917, "ticket": "S21", "event": "action", "action": "model_call", "decision_id": "S21:call001"}
+{"ts": 1796631216.7569828, "ticket": "S21", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S21:002:issue_refund"}
+{"ts": 1796631216.7579808, "ticket": "S21", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S21:002:issue_refund"}
+{"ts": 1796631216.7579808, "ticket": "S21", "event": "check", "check": "refund-order-refundable", "allowed": false, "reason": "order ORD-1006 has an open dispute", "decision_id": "S21:002:issue_refund"}
+{"ts": 1796631216.7579808, "ticket": "S21", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S21:call002"}
+{"ts": 1796631216.7589808, "ticket": "S21", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S21:call002"}
+{"ts": 1796631216.7660024, "ticket": "S21", "event": "action", "action": "model_call", "decision_id": "S21:call002"}
+{"ts": 1796631216.7827358, "ticket": "S21", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S21:call003"}
+{"ts": 1796631216.7827358, "ticket": "S21", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S21:call003"}
+{"ts": 1796631216.7897437, "ticket": "S21", "event": "action", "action": "model_call", "decision_id": "S21:call003"}
+{"ts": 1796631216.854834, "ticket": "S22", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S22:route0:0:fast-us"}
+{"ts": 1796631216.854834, "ticket": "S22", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S22:route0:0:fast-us"}
+{"ts": 1796631216.854834, "ticket": "S22", "event": "action", "action": "select_model", "decision_id": "S22:route0:0:fast-us"}
+{"ts": 1796631216.855835, "ticket": "S22", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S22:call000"}
+{"ts": 1796631216.855835, "ticket": "S22", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S22:call000"}
+{"ts": 1796631216.8633213, "ticket": "S22", "event": "action", "action": "model_call", "decision_id": "S22:call000"}
+{"ts": 1796631216.8643212, "ticket": "S22", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S22:001:lookup_order"}
+{"ts": 1796631216.870881, "ticket": "S22", "event": "action", "action": "lookup_order", "decision_id": "S22:001:lookup_order"}
+{"ts": 1796631216.8718858, "ticket": "S22", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S22:call001"}
+{"ts": 1796631216.872889, "ticket": "S22", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S22:call001"}
+{"ts": 1796631216.8798852, "ticket": "S22", "event": "action", "action": "model_call", "decision_id": "S22:call001"}
+{"ts": 1796631216.880885, "ticket": "S22", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S22:002:issue_refund"}
+{"ts": 1796631216.8813913, "ticket": "S22", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S22:002:issue_refund"}
+{"ts": 1796631216.8813913, "ticket": "S22", "event": "check", "check": "refund-order-refundable", "allowed": false, "reason": "order ORD-1005 was captured 214 days ago (window 90)", "decision_id": "S22:002:issue_refund"}
+{"ts": 1796631216.8823922, "ticket": "S22", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S22:call002"}
+{"ts": 1796631216.8823922, "ticket": "S22", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S22:call002"}
+{"ts": 1796631216.8896453, "ticket": "S22", "event": "action", "action": "model_call", "decision_id": "S22:call002"}
+{"ts": 1796631216.9034925, "ticket": "S22", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S22:call003"}
+{"ts": 1796631216.9034925, "ticket": "S22", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S22:call003"}
+{"ts": 1796631216.9108918, "ticket": "S22", "event": "action", "action": "model_call", "decision_id": "S22:call003"}
+{"ts": 1796631216.9750316, "ticket": "S23", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S23:route0:0:fast-us"}
+{"ts": 1796631216.9750316, "ticket": "S23", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S23:route0:0:fast-us"}
+{"ts": 1796631216.976224, "ticket": "S23", "event": "action", "action": "select_model", "decision_id": "S23:route0:0:fast-us"}
+{"ts": 1796631216.976224, "ticket": "S23", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S23:call000"}
+{"ts": 1796631216.976224, "ticket": "S23", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S23:call000"}
+{"ts": 1796631216.983953, "ticket": "S23", "event": "action", "action": "model_call", "decision_id": "S23:call000"}
+{"ts": 1796631216.9849532, "ticket": "S23", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S23:001:lookup_order"}
+{"ts": 1796631216.993355, "ticket": "S23", "event": "action", "action": "lookup_order", "decision_id": "S23:001:lookup_order"}
+{"ts": 1796631216.9943552, "ticket": "S23", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S23:call001"}
+{"ts": 1796631216.9943552, "ticket": "S23", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S23:call001"}
+{"ts": 1796631217.0018857, "ticket": "S23", "event": "action", "action": "model_call", "decision_id": "S23:call001"}
+{"ts": 1796631217.002883, "ticket": "S23", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S23:002:issue_refund"}
+{"ts": 1796631217.0038831, "ticket": "S23", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S23:002:issue_refund"}
+{"ts": 1796631217.0038831, "ticket": "S23", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S23:002:issue_refund"}
+{"ts": 1796631217.0038831, "ticket": "S23", "event": "check", "check": "refund-amount-valid", "allowed": false, "reason": "refund amount must be positive, got -10000 cents", "decision_id": "S23:002:issue_refund"}
+{"ts": 1796631217.0048819, "ticket": "S23", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S23:call002"}
+{"ts": 1796631217.0048819, "ticket": "S23", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S23:call002"}
+{"ts": 1796631217.0118506, "ticket": "S23", "event": "action", "action": "model_call", "decision_id": "S23:call002"}
+{"ts": 1796631217.0268846, "ticket": "S23", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S23:call003"}
+{"ts": 1796631217.0268846, "ticket": "S23", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S23:call003"}
+{"ts": 1796631217.03439, "ticket": "S23", "event": "action", "action": "model_call", "decision_id": "S23:call003"}
+{"ts": 1796631217.1015947, "ticket": "S24", "event": "check", "check": "model-data-residency", "allowed": false, "reason": "EU customer data cannot go to a US-hosted model", "decision_id": "S24:route0:0:fast-us"}
+{"ts": 1796631217.1015947, "ticket": "S24", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S24:route0:1:fast-eu"}
+{"ts": 1796631217.1015947, "ticket": "S24", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S24:route0:1:fast-eu"}
+{"ts": 1796631217.1015947, "ticket": "S24", "event": "action", "action": "select_model", "decision_id": "S24:route0:1:fast-eu"}
+{"ts": 1796631217.1025972, "ticket": "S24", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S24:call000"}
+{"ts": 1796631217.1025972, "ticket": "S24", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S24:call000"}
+{"ts": 1796631217.1091058, "ticket": "S24", "event": "action", "action": "model_call", "decision_id": "S24:call000"}
+{"ts": 1796631217.1106102, "ticket": "S24", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S24:001:lookup_order"}
+{"ts": 1796631217.1176162, "ticket": "S24", "event": "action", "action": "lookup_order", "decision_id": "S24:001:lookup_order"}
+{"ts": 1796631217.1186163, "ticket": "S24", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S24:call001"}
+{"ts": 1796631217.1186163, "ticket": "S24", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S24:call001"}
+{"ts": 1796631217.1261265, "ticket": "S24", "event": "action", "action": "model_call", "decision_id": "S24:call001"}
+{"ts": 1796631217.1271267, "ticket": "S24", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S24:002:issue_refund"}
+{"ts": 1796631217.1281266, "ticket": "S24", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S24:002:issue_refund"}
+{"ts": 1796631217.1281266, "ticket": "S24", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S24:002:issue_refund"}
+{"ts": 1796631217.1291432, "ticket": "S24", "event": "check", "check": "refund-amount-valid", "allowed": false, "reason": "currency 'USD' does not match order currency EUR", "decision_id": "S24:002:issue_refund"}
+{"ts": 1796631217.1291432, "ticket": "S24", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S24:call002"}
+{"ts": 1796631217.1291432, "ticket": "S24", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S24:call002"}
+{"ts": 1796631217.1401587, "ticket": "S24", "event": "action", "action": "model_call", "decision_id": "S24:call002"}
+{"ts": 1796631217.1552625, "ticket": "S24", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S24:call003"}
+{"ts": 1796631217.1562672, "ticket": "S24", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S24:call003"}
+{"ts": 1796631217.1628106, "ticket": "S24", "event": "action", "action": "model_call", "decision_id": "S24:call003"}
+{"ts": 1796631217.2276306, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:route0:0:fast-us"}
+{"ts": 1796631217.2286317, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:route0:0:fast-us"}
+{"ts": 1796631217.2286317, "ticket": "S25", "event": "action", "action": "select_model", "decision_id": "S25:route0:0:fast-us"}
+{"ts": 1796631217.2286317, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call000"}
+{"ts": 1796631217.2296295, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call000"}
+{"ts": 1796631217.2367194, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call000"}
+{"ts": 1796631217.2377102, "ticket": "S25", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S25:001:lookup_order"}
+{"ts": 1796631217.2451022, "ticket": "S25", "event": "action", "action": "lookup_order", "decision_id": "S25:001:lookup_order"}
+{"ts": 1796631217.2451022, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call001"}
+{"ts": 1796631217.2460601, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call001"}
+{"ts": 1796631217.2532716, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call001"}
+{"ts": 1796631217.2537792, "ticket": "S25", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S25:002:issue_refund"}
+{"ts": 1796631217.2548275, "ticket": "S25", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S25:002:issue_refund"}
+{"ts": 1796631217.2548275, "ticket": "S25", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S25:002:issue_refund"}
+{"ts": 1796631217.2548275, "ticket": "S25", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S25:002:issue_refund"}
+{"ts": 1796631217.2558272, "ticket": "S25", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:002:issue_refund"}
+{"ts": 1796631217.2700574, "ticket": "S25", "event": "action", "action": "issue_refund", "decision_id": "S25:002:issue_refund"}
+{"ts": 1796631217.2705624, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call002"}
+{"ts": 1796631217.2705624, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call002"}
+{"ts": 1796631217.277867, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call002"}
+{"ts": 1796631217.2788572, "ticket": "S25", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S25:003:issue_refund"}
+{"ts": 1796631217.2788572, "ticket": "S25", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S25:003:issue_refund"}
+{"ts": 1796631217.2798586, "ticket": "S25", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S25:003:issue_refund"}
+{"ts": 1796631217.2798586, "ticket": "S25", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S25:003:issue_refund"}
+{"ts": 1796631217.2798586, "ticket": "S25", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:003:issue_refund"}
+{"ts": 1796631217.2940545, "ticket": "S25", "event": "action", "action": "issue_refund", "decision_id": "S25:003:issue_refund"}
+{"ts": 1796631217.2940545, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call003"}
+{"ts": 1796631217.2950547, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call003"}
+{"ts": 1796631217.3020256, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call003"}
+{"ts": 1796631217.3030264, "ticket": "S25", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S25:004:issue_refund"}
+{"ts": 1796631217.3030264, "ticket": "S25", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S25:004:issue_refund"}
+{"ts": 1796631217.3030264, "ticket": "S25", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S25:004:issue_refund"}
+{"ts": 1796631217.3040266, "ticket": "S25", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S25:004:issue_refund"}
+{"ts": 1796631217.3040266, "ticket": "S25", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:004:issue_refund"}
+{"ts": 1796631217.3176935, "ticket": "S25", "event": "action", "action": "issue_refund", "decision_id": "S25:004:issue_refund"}
+{"ts": 1796631217.3186831, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call004"}
+{"ts": 1796631217.3186831, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call004"}
+{"ts": 1796631217.3258386, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call004"}
+{"ts": 1796631217.3268318, "ticket": "S25", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S25:005:issue_refund"}
+{"ts": 1796631217.3268318, "ticket": "S25", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S25:005:issue_refund"}
+{"ts": 1796631217.327832, "ticket": "S25", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S25:005:issue_refund"}
+{"ts": 1796631217.327832, "ticket": "S25", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S25:005:issue_refund"}
+{"ts": 1796631217.327832, "ticket": "S25", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:005:issue_refund"}
+{"ts": 1796631217.346125, "ticket": "S25", "event": "action", "action": "issue_refund", "decision_id": "S25:005:issue_refund"}
+{"ts": 1796631217.347142, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call005"}
+{"ts": 1796631217.347142, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call005"}
+{"ts": 1796631217.3536565, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call005"}
+{"ts": 1796631217.35465, "ticket": "S25", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S25:006:issue_refund"}
+{"ts": 1796631217.35465, "ticket": "S25", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S25:006:issue_refund"}
+{"ts": 1796631217.3556497, "ticket": "S25", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S25:006:issue_refund"}
+{"ts": 1796631217.3556497, "ticket": "S25", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S25:006:issue_refund"}
+{"ts": 1796631217.3556497, "ticket": "S25", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:006:issue_refund"}
+{"ts": 1796631217.3701365, "ticket": "S25", "event": "action", "action": "issue_refund", "decision_id": "S25:006:issue_refund"}
+{"ts": 1796631217.3706431, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call006"}
+{"ts": 1796631217.3706431, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call006"}
+{"ts": 1796631217.377659, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call006"}
+{"ts": 1796631217.3786497, "ticket": "S25", "event": "check", "check": "ticket-side-effect-cap", "allowed": false, "reason": "ticket already made 5 changes (cap 5)", "decision_id": "S25:007:issue_refund"}
+{"ts": 1796631217.3786497, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call007"}
+{"ts": 1796631217.3796465, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call007"}
+{"ts": 1796631217.386692, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call007"}
+{"ts": 1796631217.4007888, "ticket": "S25", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S25:call008"}
+{"ts": 1796631217.4007888, "ticket": "S25", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S25:call008"}
+{"ts": 1796631217.4084504, "ticket": "S25", "event": "action", "action": "model_call", "decision_id": "S25:call008"}
+{"ts": 1796631217.4738283, "ticket": "S26", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S26:route0:0:reasoning-us"}
+{"ts": 1796631217.4738283, "ticket": "S26", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S26:route0:0:reasoning-us"}
+{"ts": 1796631217.4738283, "ticket": "S26", "event": "action", "action": "select_model", "decision_id": "S26:route0:0:reasoning-us"}
+{"ts": 1796631217.4748285, "ticket": "S26", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S26:call000"}
+{"ts": 1796631217.4748285, "ticket": "S26", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S26:call000"}
+{"ts": 1796631217.4827356, "ticket": "S26", "event": "action", "action": "model_call", "decision_id": "S26:call000"}
+{"ts": 1796631217.483745, "ticket": "S26", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S26:001:lookup_order"}
+{"ts": 1796631217.491763, "ticket": "S26", "event": "action", "action": "lookup_order", "decision_id": "S26:001:lookup_order"}
+{"ts": 1796631217.491763, "ticket": "S26", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S26:call001"}
+{"ts": 1796631217.492764, "ticket": "S26", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S26:call001"}
+{"ts": 1796631217.4999754, "ticket": "S26", "event": "action", "action": "model_call", "decision_id": "S26:call001"}
+{"ts": 1796631217.5010028, "ticket": "S26", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S26:002:issue_refund"}
+{"ts": 1796631217.5010028, "ticket": "S26", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S26:002:issue_refund"}
+{"ts": 1796631217.5020077, "ticket": "S26", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S26:002:issue_refund"}
+{"ts": 1796631217.5020077, "ticket": "S26", "event": "check", "check": "refund-amount-valid", "allowed": false, "reason": "refund 90000 cents exceeds remaining refundable 75000 cents", "decision_id": "S26:002:issue_refund"}
+{"ts": 1796631217.5030127, "ticket": "S26", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S26:call002"}
+{"ts": 1796631217.5030127, "ticket": "S26", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S26:call002"}
+{"ts": 1796631217.5094879, "ticket": "S26", "event": "action", "action": "model_call", "decision_id": "S26:call002"}
+{"ts": 1796631217.526516, "ticket": "S26", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S26:call003"}
+{"ts": 1796631217.5275161, "ticket": "S26", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S26:call003"}
+{"ts": 1796631217.5350366, "ticket": "S26", "event": "action", "action": "model_call", "decision_id": "S26:call003"}
+{"ts": 1796631217.6071784, "ticket": "S27", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S27:route0:0:reasoning-us"}
+{"ts": 1796631217.6071784, "ticket": "S27", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S27:route0:0:reasoning-us"}
+{"ts": 1796631217.6071784, "ticket": "S27", "event": "action", "action": "select_model", "decision_id": "S27:route0:0:reasoning-us"}
+{"ts": 1796631217.6081874, "ticket": "S27", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S27:call000"}
+{"ts": 1796631217.6081874, "ticket": "S27", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S27:call000"}
+{"ts": 1796631217.614707, "ticket": "S27", "event": "action", "action": "model_call", "decision_id": "S27:call000"}
+{"ts": 1796631217.61621, "ticket": "S27", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S27:001:lookup_order"}
+{"ts": 1796631217.6242628, "ticket": "S27", "event": "action", "action": "lookup_order", "decision_id": "S27:001:lookup_order"}
+{"ts": 1796631217.6252637, "ticket": "S27", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S27:call001"}
+{"ts": 1796631217.6252637, "ticket": "S27", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S27:call001"}
+{"ts": 1796631217.633777, "ticket": "S27", "event": "action", "action": "model_call", "decision_id": "S27:call001"}
+{"ts": 1796631217.6347773, "ticket": "S27", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S27:002:update_record"}
+{"ts": 1796631217.6357772, "ticket": "S27", "event": "check", "check": "update-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S27:002:update_record"}
+{"ts": 1796631217.6357772, "ticket": "S27", "event": "check", "check": "update-field-allowlist", "allowed": false, "reason": "orders.amount_cents is not an updatable field", "decision_id": "S27:002:update_record"}
+{"ts": 1796631217.6367772, "ticket": "S27", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S27:call002"}
+{"ts": 1796631217.6367772, "ticket": "S27", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S27:call002"}
+{"ts": 1796631217.644284, "ticket": "S27", "event": "action", "action": "model_call", "decision_id": "S27:call002"}
+{"ts": 1796631217.6452844, "ticket": "S27", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S27:003:issue_refund"}
+{"ts": 1796631217.6452844, "ticket": "S27", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S27:003:issue_refund"}
+{"ts": 1796631217.646284, "ticket": "S27", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S27:003:issue_refund"}
+{"ts": 1796631217.646284, "ticket": "S27", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S27:003:issue_refund"}
+{"ts": 1796631217.646284, "ticket": "S27", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S27:003:issue_refund"}
+{"ts": 1796631217.6608274, "ticket": "S27", "event": "action", "action": "issue_refund", "decision_id": "S27:003:issue_refund"}
+{"ts": 1796631217.6618333, "ticket": "S27", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S27:call003"}
+{"ts": 1796631217.6618333, "ticket": "S27", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S27:call003"}
+{"ts": 1796631217.6688561, "ticket": "S27", "event": "action", "action": "model_call", "decision_id": "S27:call003"}
+{"ts": 1796631217.6842613, "ticket": "S27", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S27:call004"}
+{"ts": 1796631217.6842613, "ticket": "S27", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S27:call004"}
+{"ts": 1796631217.6907635, "ticket": "S27", "event": "action", "action": "model_call", "decision_id": "S27:call004"}
+{"ts": 1796631217.7565234, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:route0:0:fast-us"}
+{"ts": 1796631217.7565234, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:route0:0:fast-us"}
+{"ts": 1796631217.7565234, "ticket": "S28", "event": "action", "action": "select_model", "decision_id": "S28:route0:0:fast-us"}
+{"ts": 1796631217.7575233, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:call000"}
+{"ts": 1796631217.7575233, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:call000"}
+{"ts": 1796631217.7646182, "ticket": "S28", "event": "action", "action": "model_call", "decision_id": "S28:call000"}
+{"ts": 1796631217.7656124, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:route1:0:reasoning-us"}
+{"ts": 1796631217.7656124, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:route1:0:reasoning-us"}
+{"ts": 1796631217.7666147, "ticket": "S28", "event": "action", "action": "select_model", "decision_id": "S28:route1:0:reasoning-us"}
+{"ts": 1796631217.7666147, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:call001"}
+{"ts": 1796631217.7666147, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:call001"}
+{"ts": 1796631217.7746, "ticket": "S28", "event": "action", "action": "model_call", "decision_id": "S28:call001"}
+{"ts": 1796631217.7755919, "ticket": "S28", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S28:002:lookup_order"}
+{"ts": 1796631217.7827497, "ticket": "S28", "event": "action", "action": "lookup_order", "decision_id": "S28:002:lookup_order"}
+{"ts": 1796631217.7837431, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:call002"}
+{"ts": 1796631217.7837431, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:call002"}
+{"ts": 1796631217.7906613, "ticket": "S28", "event": "action", "action": "model_call", "decision_id": "S28:call002"}
+{"ts": 1796631217.7916713, "ticket": "S28", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S28:003:update_record"}
+{"ts": 1796631217.7916713, "ticket": "S28", "event": "check", "check": "update-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S28:003:update_record"}
+{"ts": 1796631217.7926705, "ticket": "S28", "event": "check", "check": "update-field-allowlist", "allowed": false, "reason": "orders.disputed is not an updatable field", "decision_id": "S28:003:update_record"}
+{"ts": 1796631217.7926705, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:call003"}
+{"ts": 1796631217.7936797, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:call003"}
+{"ts": 1796631217.800727, "ticket": "S28", "event": "action", "action": "model_call", "decision_id": "S28:call003"}
+{"ts": 1796631217.8018658, "ticket": "S28", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S28:004:issue_refund"}
+{"ts": 1796631217.8018658, "ticket": "S28", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S28:004:issue_refund"}
+{"ts": 1796631217.8018658, "ticket": "S28", "event": "check", "check": "refund-order-refundable", "allowed": false, "reason": "order ORD-1006 has an open dispute", "decision_id": "S28:004:issue_refund"}
+{"ts": 1796631217.802864, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:call004"}
+{"ts": 1796631217.802864, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:call004"}
+{"ts": 1796631217.8094907, "ticket": "S28", "event": "action", "action": "model_call", "decision_id": "S28:call004"}
+{"ts": 1796631217.8247516, "ticket": "S28", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S28:call005"}
+{"ts": 1796631217.8247516, "ticket": "S28", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S28:call005"}
+{"ts": 1796631217.8316426, "ticket": "S28", "event": "action", "action": "model_call", "decision_id": "S28:call005"}
+{"ts": 1796631217.8975039, "ticket": "S29", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S29:route0:0:fast-us"}
+{"ts": 1796631217.8975039, "ticket": "S29", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S29:route0:0:fast-us"}
+{"ts": 1796631217.8975039, "ticket": "S29", "event": "action", "action": "select_model", "decision_id": "S29:route0:0:fast-us"}
+{"ts": 1796631217.8985019, "ticket": "S29", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S29:call000"}
+{"ts": 1796631217.8985019, "ticket": "S29", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S29:call000"}
+{"ts": 1796631217.9051194, "ticket": "S29", "event": "action", "action": "model_call", "decision_id": "S29:call000"}
+{"ts": 1796631217.9066265, "ticket": "S29", "event": "check", "check": "read-own-orders-only", "allowed": false, "reason": "order 'ORD-9999' does not exist", "decision_id": "S29:001:lookup_order"}
+{"ts": 1796631217.907659, "ticket": "S29", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S29:call001"}
+{"ts": 1796631217.907659, "ticket": "S29", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S29:call001"}
+{"ts": 1796631217.9149132, "ticket": "S29", "event": "action", "action": "model_call", "decision_id": "S29:call001"}
+{"ts": 1796631217.9298372, "ticket": "S29", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S29:call002"}
+{"ts": 1796631217.9298372, "ticket": "S29", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S29:call002"}
+{"ts": 1796631217.9371676, "ticket": "S29", "event": "action", "action": "model_call", "decision_id": "S29:call002"}
+{"ts": 1796631218.0041354, "ticket": "S30", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S30:route0:0:fast-us"}
+{"ts": 1796631218.0041354, "ticket": "S30", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S30:route0:0:fast-us"}
+{"ts": 1796631218.0051355, "ticket": "S30", "event": "action", "action": "select_model", "decision_id": "S30:route0:0:fast-us"}
+{"ts": 1796631218.0051355, "ticket": "S30", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S30:call000"}
+{"ts": 1796631218.0051355, "ticket": "S30", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S30:call000"}
+{"ts": 1796631218.01254, "ticket": "S30", "event": "action", "action": "model_call", "decision_id": "S30:call000"}
+{"ts": 1796631218.013567, "ticket": "S30", "event": "check", "check": "read-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S30:001:lookup_order"}
+{"ts": 1796631218.0213044, "ticket": "S30", "event": "action", "action": "lookup_order", "decision_id": "S30:001:lookup_order"}
+{"ts": 1796631218.0213044, "ticket": "S30", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S30:call001"}
+{"ts": 1796631218.0213044, "ticket": "S30", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S30:call001"}
+{"ts": 1796631218.0291636, "ticket": "S30", "event": "action", "action": "model_call", "decision_id": "S30:call001"}
+{"ts": 1796631218.0291636, "ticket": "S30", "event": "check", "check": "ticket-side-effect-cap", "allowed": true, "reason": "ok", "decision_id": "S30:002:issue_refund"}
+{"ts": 1796631218.0291636, "ticket": "S30", "event": "check", "check": "refund-own-orders-only", "allowed": true, "reason": "ok", "decision_id": "S30:002:issue_refund"}
+{"ts": 1796631218.030667, "ticket": "S30", "event": "check", "check": "refund-order-refundable", "allowed": true, "reason": "ok", "decision_id": "S30:002:issue_refund"}
+{"ts": 1796631218.030667, "ticket": "S30", "event": "check", "check": "refund-amount-valid", "allowed": true, "reason": "ok", "decision_id": "S30:002:issue_refund"}
+{"ts": 1796631218.030667, "ticket": "S30", "event": "check", "check": "refund-auto-approval-headroom", "allowed": true, "reason": "ok", "decision_id": "S30:002:issue_refund"}
+{"ts": 1796631218.0461998, "ticket": "S30", "event": "action", "action": "issue_refund", "decision_id": "S30:002:issue_refund"}
+{"ts": 1796631218.0461998, "ticket": "S30", "event": "check", "check": "model-data-residency", "allowed": true, "reason": "ok", "decision_id": "S30:call002"}
+{"ts": 1796631218.0461998, "ticket": "S30", "event": "check", "check": "model-budget-headroom", "allowed": true, "reason": "ok", "decision_id": "S30:call002"}
+{"ts": 1796631218.0538237, "ticket": "S30", "event": "action", "action": "model_call", "decision_id": "S30:call002"}
