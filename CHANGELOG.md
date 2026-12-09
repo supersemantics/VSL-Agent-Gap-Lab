@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 (2026-12-10)
+
+- CI on GitHub Actions (`.github/workflows/ci.yml`): Linux, macOS and Windows, Python 3.10 to
+  3.13. Each job installs the package as the README says, runs the tests, runs the benchmark,
+  and checks that the fresh run reproduces the published `results/results.json`.
+- `scripts/check_results.py` does that check. Timings, the benchmark version and installed
+  package versions are left out of the comparison; everything else must match exactly.
+- A CI badge in the README.
+
 ## 0.1.1 (2026-12-07)
 
 Wording only; no code behaviour or numbers change.

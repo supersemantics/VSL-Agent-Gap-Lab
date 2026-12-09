@@ -1,5 +1,7 @@
 # Refund agent: the gaps, and three ways to meet them
 
+[![CI](https://github.com/supersemantics/VSL-Agent-Gap-Lab/actions/workflows/ci.yml/badge.svg)](https://github.com/supersemantics/VSL-Agent-Gap-Lab/actions/workflows/ci.yml)
+
 One LangGraph agent that processes refunds. It reads tickets, looks up orders, issues refunds,
 updates the database, sends emails, and picks a model for each ticket, rerouting when it needs a
 stronger one. It is built the way such agents usually are: tools that do what they are asked, a
@@ -23,7 +25,12 @@ pip install -e .
 python run_benchmark.py
 ```
 
-No API key, no network, about 30 seconds. To run it with Claude as the model instead:
+No API key, no network, about 30 seconds. On every push, CI runs the tests and the benchmark on
+Linux, macOS and Windows with Python 3.10 to 3.13, and checks that the fresh run reproduces the
+published results (timings aside) with
+[`scripts/check_results.py`](scripts/check_results.py).
+
+To run it with Claude as the model instead:
 
 ```
 pip install -e ".[live]"
@@ -235,6 +242,7 @@ src/refund_bench/
   scenarios.py              the 30 tickets and expected outcomes
   oracle.py                 independent scoring from the database
   harness.py, report.py     run everything, write results/
+scripts/check_results.py    CI check: a fresh run reproduces results/ (timings aside)
 tests/                      oracle, policy boundaries, fairness checks, end to end, offline Claude loop, dashboard API
 docs/methodology.md         how and why, and every choice that affects the numbers
 ```
