@@ -33,8 +33,6 @@ jobs:
         run: python -m pytest -q
 
       - name: Benchmark reproduces the published results
-        shell: bash
         run: |
-          git show HEAD:results/results.json > "$RUNNER_TEMP/published.json"
-          python run_benchmark.py
-          python scripts/check_results.py "$RUNNER_TEMP/published.json" results/results.json
+          python run_benchmark.py --out ci-results
+          python scripts/check_results.py results/results.json ci-results/results.json
