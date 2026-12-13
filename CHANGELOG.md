@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 (unreleased)
+
+- Allows vsl-core 0.5 (`super-semantics-vsl>=0.4,<0.6`, was `<0.5`). Tests pass and a fresh
+  benchmark run reproduces `results/results.json` with both 0.4.0 and 0.5.0. Installing with
+  0.5.0 needs vsl-langgraph 0.2.1, which makes the same change.
+
 ## 0.1.2 (2026-12-10)
 
 - CI on GitHub Actions (`.github/workflows/ci.yml`): Linux, macOS and Windows, Python 3.10 to
