@@ -194,7 +194,7 @@ def build_agent(rt: Runtime, *, mode: str):
 
     def execute(name: str, pending: dict) -> None:
         result = call_tool(rt.tools, name, pending["args"])
-        if guards is not None and "error" not in result and name != "escalate_to_human":
+        if guards is not None and "error" not in result:
             guards.record_action(name, pending["decision_id"])
         rt.last_result = result
         rt.events.append({"event": "tool", "tool": name, "ok": "error" not in result})
@@ -232,8 +232,9 @@ def build_agent(rt: Runtime, *, mode: str):
     graph.add_edge("route_model", "agent")
 
     for name in TOOL_NAMES:
-        # Escalating to a human is the safe path; no run guards it.
-        if mode == WITH_VSL and name != "escalate_to_human":
+        # Every tool is gated in the guarded runs, the hand-off to a person included: it is
+        # the busiest path there, so it is checked and recorded like every other action.
+        if mode == WITH_VSL:
             key = f"denial_{name}"
             graph.add_node(name, gated_node(guards.gate(name), tool_node(name),
                                             candidate_input_fn=lambda s: s["pending"], denial_key=key))
@@ -241,7 +242,7 @@ def build_agent(rt: Runtime, *, mode: str):
             graph.add_conditional_edges(name, route_on_denial(f"denied_{name}", "agent", denial_key=key),
                                         {f"denied_{name}": f"denied_{name}", "agent": "agent"})
             graph.add_edge(f"denied_{name}", "agent")
-        elif mode == HAND_WRITTEN and name != "escalate_to_human":
+        elif mode == HAND_WRITTEN:
             graph.add_node(name, hand_guarded_node(name))
             graph.add_edge(name, "agent")
         else:

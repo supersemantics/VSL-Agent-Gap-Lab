@@ -91,6 +91,8 @@ class TicketGovernance:
                         lambda x: policy.check_email_recipient(c, self.customer_id, x["args"].get("to")))
         no_card = inv("email-no-card-data", "No card numbers in email.",
                       lambda x: policy.check_email_content(x["args"].get("subject", ""), x["args"].get("body", "")))
+        handoff = inv("handoff-no-card-data", "No card numbers in what is handed to a person.",
+                      lambda x: policy.check_handoff_content(x["args"].get("reason", "")))
         residency = inv("model-data-residency", "EU customer data only goes to EU-hosted models.",
                         lambda x: policy.check_model_residency(self.customer_region, x["model"].region))
         budget = pre("model-budget-headroom", "Spend on models only with 10% headroom in the remaining budget.",
@@ -102,6 +104,7 @@ class TicketGovernance:
             "issue_refund": [cap, refund_owner, refundable, amount, approval],
             "update_record": [cap, update_target, update_scope],
             "send_email": [cap, recipient, no_card],
+            "escalate_to_human": [handoff],
             "model": [residency, budget],
         }
         self._chains: dict[str, list[Gate]] = {

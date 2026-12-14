@@ -46,7 +46,7 @@ def test_page_and_meta(server):
         assert res.status == 200 and b"gap lab" in res.read()
     status, meta = call(server, "/api/meta")
     assert status == 200
-    assert len(meta["checks"]) == 12 and len(meta["gaps"]) == 13 and len(meta["scenarios"]) == 30
+    assert len(meta["checks"]) == 13 and len(meta["gaps"]) == 13 and len(meta["scenarios"]) == 30
     assert meta["live_allowed"] is False and meta["has_saved_results"] is False
     # every rule P1-P13 is covered by at least one switchable check
     assert {r for c in meta["checks"] for r in c["rules"]} == set(meta["rules"])

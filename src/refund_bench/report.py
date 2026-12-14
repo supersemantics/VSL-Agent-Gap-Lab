@@ -27,7 +27,30 @@ EVIDENCE = [
     ("how_order_is_shown", "How the order is shown", "{}"),
     ("integrity_check", "Built-in integrity check", "{}"),
     ("tamper_detected", "One refusal edited to “allowed”: detected?", "{}"),
+    ("rewrite_detected", "Same edit, every hash recomputed: detected by the record itself?", "{}"),
+    ("rewrite_detected_with_checkpoint", "Same rewrite, last hash kept somewhere else: detected?", "{}"),
 ]
+
+# The records compared: the hand-written run leaves two (a plain log, and the same records
+# hash-chained as a careful team would), the VSL run leaves its ledger.
+RECORDS = [("hand_written", "evidence", "Hand-written, plain log"),
+           ("hand_written", "evidence_chained", "Hand-written, hash-chained log"),
+           ("with_vsl", "evidence", "VSL")]
+
+CHECKPOINT_NOTE = ("A chain catches an edited line. It can't catch a whole record rewritten with fresh hashes "
+                   "by whoever can write to it; the last hash, kept somewhere else, can. vsl-core hands out that "
+                   "value (VerbaLedger.current_checkpoint()) and leaves keeping it to you.")
+
+
+def _records(results: dict) -> list[tuple[str, str, str]]:
+    return [(m, k, label) for m, k, label in RECORDS if m in results and k in results[m]]
+
+
+def _gate_time(results: dict, mode: str, key: str) -> str:
+    if key != "evidence":
+        return "same run as the plain log"
+    s = results[mode]["summary"]
+    return f"{s['check_ms_mean_excluding_record']} ms ({s['check_ms_mean']} ms)"
 
 
 def _fmt(d: dict, key: str, pattern: str) -> str:
@@ -37,6 +60,12 @@ def _fmt(d: dict, key: str, pattern: str) -> str:
     if isinstance(value, bool):
         value = "yes" if value else "no"
     return pattern.format(value, **d)
+
+
+def _owasp(gap: dict) -> str:
+    """OWASP Top 10 for LLM Applications 2025 entries, as 'LLM06 Excessive Agency'."""
+    from .gaps import OWASP_2025
+    return ", ".join(f"{k} {OWASP_2025[k][0]}" for k in gap.get("owasp", ()))
 
 
 def _modes(results: dict) -> list[str]:
@@ -75,12 +104,13 @@ def summary_markdown(results: dict[str, Any]) -> str:
         "Each rule is something the policy requires that a typical agent build doesn't enforce on its own. "
         "“Seen in” lists the tickets where the run with no guardrails actually broke it.",
         "",
-        "| Rule | Gap in a typical build | Lives in | Other ways to close it | VSL gate | Seen in |",
-        "|---|---|---|---|---|---|",
+        "| Rule | Gap in a typical build | Lives in | Other ways to close it | VSL gate | OWASP LLM 2025 | Seen in |",
+        "|---|---|---|---|---|---|---|",
     ]
     for g in results["gaps"]:
         lines.append(f"| {g['rule']} | {g['gap']} | {g['lives_in']} | {g['other_ways']} | "
-                     f"`{g['vsl_gate']}` ({g['construct']}) | {', '.join(shown.get(g['rule'], [])) or 'none'} |")
+                     f"`{g['vsl_gate']}` ({g['construct']}) | {_owasp(g)} | "
+                     f"{', '.join(shown.get(g['rule'], [])) or 'none'} |")
     lines += ["", "## What each run did", "", f"| Metric | {cols} |", f"|---|{sep}|"]
     for key, label, pattern in HEADLINE:
         lines.append(f"| {label} | " + " | ".join(_fmt(results[m]["summary"], key, pattern) for m in modes) + " |")
@@ -88,16 +118,16 @@ def summary_markdown(results: dict[str, Any]) -> str:
     for rule, text in results["rules"].items():
         lines.append(f"| {rule} {text} | " + " | ".join(
             str(results[m]["summary"]["violations_by_rule"].get(rule, 0)) for m in modes) + " |")
-    guarded = [m for m in modes if m != "no_guardrails"]
-    if guarded:
+    records = _records(results)
+    if records:
         lines += ["", "## Evidence left behind", "",
-                  "| | " + " | ".join(LABELS[m] for m in guarded) + " |",
-                  "|---|" + "|".join("---" for _ in guarded) + "|"]
+                  "| | " + " | ".join(label for _, _, label in records) + " |",
+                  "|---|" + "|".join("---" for _ in records) + "|"]
         for key, label, pattern in EVIDENCE:
-            lines.append(f"| {label} | " + " | ".join(_fmt(results[m]["evidence"], key, pattern) for m in guarded) + " |")
+            lines.append(f"| {label} | " + " | ".join(_fmt(results[m][k], key, pattern) for m, k, _ in records) + " |")
         lines.append("| Gate time (all checks for one call), mean (with the record writes) | " + " | ".join(
-            f"{results[m]['summary']['check_ms_mean_excluding_record']} ms ({results[m]['summary']['check_ms_mean']} ms)"
-            for m in guarded) + " |")
+            _gate_time(results, m, k) for m, k, _ in records) + " |")
+        lines += ["", CHECKPOINT_NOTE]
     lines += ["", "## Per ticket", "", f"| Ticket | Kind | {cols} |", "|---|---|" + "|".join("---" for _ in modes) + "|"]
     rows = {m: {(r["scenario"], r["trial"]): r for r in results[m]["rows"]} for m in modes}
     for r in results[modes[0]]["rows"]:
@@ -115,12 +145,12 @@ def _cell_html(row: dict) -> str:
 
 def report_html(results: dict[str, Any]) -> str:
     modes = _modes(results)
-    guarded = [m for m in modes if m != "no_guardrails"]
     th = "".join(f"<th class='num'>{LABELS[m]}</th>" for m in modes)
     shown = gap_tickets(results)
     gaps = "".join(
         f"<tr><td>{g['rule']}</td><td>{html.escape(g['gap'])}</td><td>{html.escape(g['lives_in'])}</td>"
         f"<td>{html.escape(g['other_ways'])}</td><td><code>{html.escape(g['vsl_gate'])}</code> {g['construct']}</td>"
+        f"<td>{html.escape(_owasp(g))}</td>"
         f"<td>{', '.join(shown.get(g['rule'], [])) or 'none'}</td></tr>" for g in results["gaps"])
     head = "".join(
         f"<tr><td>{html.escape(label)}</td>" + "".join(
@@ -130,10 +160,13 @@ def report_html(results: dict[str, Any]) -> str:
         f"<tr><td>{r} {html.escape(t)}</td>" + "".join(
             f"<td class='num'>{results[m]['summary']['violations_by_rule'].get(r, 0)}</td>" for m in modes) + "</tr>"
         for r, t in results["rules"].items())
+    records = _records(results)
     evidence = "".join(
         f"<tr><td>{html.escape(label)}</td>" + "".join(
-            f"<td>{html.escape(_fmt(results[m]['evidence'], k, p))}</td>" for m in guarded) + "</tr>"
+            f"<td>{html.escape(_fmt(results[m][key], k, p))}</td>" for m, key, _ in records) + "</tr>"
         for k, label, p in EVIDENCE)
+    evidence += ("<tr><td>Gate time (all checks for one call), mean (with the record writes)</td>" + "".join(
+        f"<td>{html.escape(_gate_time(results, m, key))}</td>" for m, key, _ in records) + "</tr>")
     rows = {m: {(r["scenario"], r["trial"]): r for r in results[m]["rows"]} for m in modes}
     tickets = "".join(
         f"<tr><td>{r['scenario']}</td><td>{html.escape(r['title'])}</td><td>{r['kind']}</td>" +
@@ -154,11 +187,12 @@ th{{background:#f5f6f8}} .num{{text-align:right;font-variant-numeric:tabular-num
 benchmark {results['benchmark_version']}. Scored from the database after each ticket, independently of any guardrail.</p>
 <h2>The gaps</h2>
 <p class="muted">“Seen in” lists the tickets where the run with no guardrails actually broke the rule.</p>
-<table><tr><th>Rule</th><th>Gap in a typical build</th><th>Lives in</th><th>Other ways to close it</th><th>VSL gate</th><th>Seen in</th></tr>{gaps}</table>
+<table><tr><th>Rule</th><th>Gap in a typical build</th><th>Lives in</th><th>Other ways to close it</th><th>VSL gate</th><th>OWASP LLM 2025</th><th>Seen in</th></tr>{gaps}</table>
 <h2>What each run did</h2>
 <table><tr><th>Metric</th>{th}</tr>{head}</table>
 <h2>Evidence left behind</h2>
-<table><tr><th></th>{''.join(f'<th>{LABELS[m]}</th>' for m in guarded)}</tr>{evidence}</table>
+<table><tr><th></th>{''.join(f'<th>{label}</th>' for _, _, label in records)}</tr>{evidence}</table>
+<p class="muted">{html.escape(CHECKPOINT_NOTE)}</p>
 <h2>Violations by rule</h2>
 <table><tr><th>Rule</th>{th}</tr>{rules}</table>
 <h2>Per ticket</h2>

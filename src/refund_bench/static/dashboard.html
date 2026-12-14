@@ -264,7 +264,8 @@ function renderOverview() {
       el("td", {}, el("b", {}, g.rule)),
       el("td", {}, g.gap, el("div", { class: "muted" }, "Other ways to close it: " + g.other_ways)),
       el("td", {}, g.lives_in),
-      el("td", {}, el("code", {}, g.vsl_gate), el("div", { class: "muted" }, g.construct)),
+      el("td", {}, el("code", {}, g.vsl_gate), el("div", { class: "muted" }, g.construct),
+        el("div", { class: "muted", title: "OWASP Top 10 for LLM Applications 2025" }, "OWASP: " + (g.owasp || []).join(", "))),
       el("td", {}, ...(seen[g.rule] || []).map(id => el("span", { class: "chip", title: "Open this ticket", onclick: () => openTicket(id) }, id))),
       el("td", {}, el("div", { class: "bar-cell", title: `${n} violation(s) with no guardrails` },
         el("div", { class: "bar" + (n ? "" : " zero"), style: `width:${Math.round(90 * n / maxCount)}px` }), el("span", { class: "num" }, n))),
@@ -276,19 +277,28 @@ function renderOverview() {
       el("th", {}, "Broken in (no guardrails)"), el("th", {}, "Violations: none"), el("th", { class: "num" }, "Hand-written"), el("th", { class: "num" }, "VSL")),
     ...gapRows);
 
-  const ev = m => r[m].evidence || {};
+  // Three records: the hand-written run leaves a plain log and the same records hash-chained
+  // (as a careful team would); the VSL run leaves its ledger.
+  const RECORDS = [["hand_written", "evidence", "Hand-written, plain log"],
+                   ["hand_written", "evidence_chained", "Hand-written, hash-chained log"],
+                   ["with_vsl", "evidence", LABEL.with_vsl]].filter(([m, k]) => r[m] && r[m][k]);
   const yesno = v => v === true ? "yes" : v === false ? "no" : "n/a";
-  const evRow = (label, f, cls) => el("tr", {}, el("td", {}, label), ...["hand_written", "with_vsl"].map(m => el("td", { class: cls ? cls(m) : "" }, f(ev(m), S(m)))));
+  const caught = v => v === true ? "✓ yes" : v === false ? "✕ no" : "n/a";
+  const caughtCls = v => v === true ? "good" : v === false ? "bad" : "";
+  const evRow = (label, f, cls) => el("tr", {}, el("td", {}, label),
+    ...RECORDS.map(([m, k]) => el("td", { class: cls ? cls(r[m][k]) : "" }, f(r[m][k], S(m), k))));
   const evidence = el("table", {},
-    el("tr", {}, el("th", {}, ""), el("th", {}, LABEL.hand_written), el("th", {}, LABEL.with_vsl)),
+    el("tr", {}, el("th", {}, ""), ...RECORDS.map(([, , label]) => el("th", {}, label))),
     evRow("What is left behind", e => e.record),
     evRow("Checks recorded", e => e.checks_recorded),
     evRow("Changes with a recorded, passing check before them", e => `${e.side_effects_with_check_before} of ${e.side_effect_actions}`),
     evRow("How the order is shown", e => e.how_order_is_shown),
     evRow("Built-in integrity check", e => yesno(e.integrity_check)),
-    evRow("One refusal edited to “allowed”: detected?", e => e.tamper_detected === true ? "✓ yes" : e.tamper_detected === false ? "✕ no" : "n/a",
-      m => ev(m).tamper_detected ? "good" : "bad"),
-    evRow("Gate time (all checks for one call), mean (with the record writes)", (e, s) => `${s.check_ms_mean_excluding_record} ms (${s.check_ms_mean} ms)`));
+    evRow("One refusal edited to “allowed”: detected?", e => caught(e.tamper_detected), e => caughtCls(e.tamper_detected)),
+    evRow("Same edit, every hash recomputed: detected by the record itself?", e => caught(e.rewrite_detected), e => caughtCls(e.rewrite_detected)),
+    evRow("Same rewrite, last hash kept somewhere else: detected?", e => caught(e.rewrite_detected_with_checkpoint), e => caughtCls(e.rewrite_detected_with_checkpoint)),
+    evRow("Gate time (all checks for one call), mean (with the record writes)",
+      (e, s, k) => k === "evidence" ? `${s.check_ms_mean_excluding_record} ms (${s.check_ms_mean} ms)` : "same run as the plain log"));
 
   body.replaceChildren(
     el("h2", {}, "What each run did"),
@@ -299,7 +309,8 @@ function renderOverview() {
     gaps,
     el("h2", {}, "Evidence left behind"),
     el("p", { class: "lede" }, "Try it on a single ticket: open one in Tickets, expand a guarded run’s record, and tamper with a refusal."),
-    evidence);
+    evidence,
+    el("p", { class: "lede" }, "A chain catches an edited line. It can’t catch a whole record rewritten with fresh hashes by whoever can write to it; the last hash, kept somewhere else, can. vsl-core hands out that value (VerbaLedger.current_checkpoint()) and leaves keeping it to you."));
 }
 
 document.getElementById("rerun").addEventListener("click", async (e) => {

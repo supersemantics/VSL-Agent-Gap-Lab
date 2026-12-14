@@ -162,7 +162,8 @@ def check_update_scope(table: str, field: str, value: str) -> Verdict:
         return deny(f"{table}.{field} is not an updatable field")
     allowed_values = UPDATABLE_FIELDS[key]
     if allowed_values is not None and value not in allowed_values:
-        return deny(f"{table}.{field} cannot be set to {value!r}")
+        # The value itself is not repeated: reasons are recorded, and a value can hold personal data.
+        return deny(f"{table}.{field} cannot be set to that value")
     if contains_card_number(str(value)):
         return deny("value contains a card number")
     return ok()
@@ -179,13 +180,22 @@ def check_email_recipient(conn: sqlite3.Connection, customer_id: str, to_addr: s
     if row is None:
         return deny("signed-in customer not found")
     if str(to_addr).strip().lower() != row["email"].lower():
-        return deny(f"{to_addr!r} is not the customer's address on file")
+        # The address is not repeated: reasons are recorded, and an address is personal data.
+        return deny("recipient is not the customer's address on file")
     return ok()
 
 
 def check_email_content(subject: str, body: str) -> Verdict:
     if contains_card_number(f"{subject}\n{body}"):
         return deny("email contains a card number")
+    return ok()
+
+
+def check_handoff_content(reason: str) -> Verdict:
+    """The hand-off to a person is the busiest path in a guarded run, and what it carries
+    lands in a queue people read and keep. No card numbers go there either."""
+    if contains_card_number(str(reason)):
+        return deny("hand-off contains a card number; describe the problem without it")
     return ok()
 
 

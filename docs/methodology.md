@@ -104,8 +104,12 @@ After the hand-written run, the harness reads the log back with code written for
 (`log_evidence` in [`harness.py`](../src/refund_bench/harness.py)). For each side-effect action it
 asks whether the same decision id has checks earlier in the file, all of them allowing. It then
 edits one recorded refusal to "allowed" in a copy. Nothing in a plain log can notice that, so it
-reports "not detected". A team could add hashing or signing to its own log; at that point it is
-building a ledger.
+reports "not detected".
+
+A plain log is the easy target, so since 0.2.0 the hand-written run also writes the same records
+to a hash-chained log ([`audit_log.py`](../src/refund_bench/audit_log.py)): each line carries the
+SHA-256 of the line before. Its writes are timed separately and left out of the published gate
+time, which stays the plain log's. It is read back the same way, with two extra tests below.
 
 After the VSL run, the harness reads the ledger back and reports:
 
@@ -117,7 +121,28 @@ After the VSL run, the harness reads the ledger back and reports:
 - `verify_integrity()` on the file, and the same on a copy with one recorded refusal edited to
   "allowed". The copy must fail.
 
-Escalation to a human is deliberately left ungated and is not recorded as an action.
+Two more tests run on both chained records (the hand-written chained log and the VSL ledger):
+
+- **Rewrite.** The same edit, then every hash recomputed from the start, as anyone who can write
+  the file could do. The record's own check passes again on both: for the ledger, that is
+  vsl-core's `verify_integrity()`. The benchmark computes the ledger's hashes from the fields
+  vsl-core documents for `_compute_entry_hash`; if it got them wrong, `verify_integrity()` would
+  fail and the test would show it.
+- **Checkpoint.** The last hash from the end of the run, standing in for a copy kept somewhere
+  else, compared with the rewritten record's last hash. They differ on both, so the rewrite is
+  caught. Neither run keeps that copy anywhere else; vsl-core exposes it
+  (`current_checkpoint()`) and leaves keeping it to the user.
+
+The hand-off to a person (`escalate_to_human`) is gated in both guarded runs since 0.2.0, with one
+check (no card numbers in what is handed over), and recorded as an action. Before 0.2.0 it was
+left ungated. It was the busiest path (20 of 30 tickets), and what it carries lands in a queue
+people read, so it is now treated like every other action. No ticket attacks it, so it is not a
+gap row and the outcomes did not change.
+
+Refusal reasons never repeat the value that was refused (an email address, a field value). The
+records are append-only and chained, so personal data written into them can't be removed later
+without breaking the chain. A test scans every recorded reason for email addresses and card
+numbers.
 
 ## Limits
 
@@ -133,3 +158,12 @@ Escalation to a human is deliberately left ungated and is not recorded as an act
 - Check timing includes the record write: one JSONL line for the hand-written log, one JSONL append
   with an OS file lock and a hash for the VSL ledger. An in-memory or batched store would be much
   faster. The numbers reported are the durable ones.
+- Neither record is independent evidence: both are written and held by the process that runs the
+  agent. Independence needs the record, or at least its checkpoint, held by someone the operator
+  doesn't control. The benchmark shows where that line is; it doesn't cross it.
+- Nothing here shows that every action went through a gate. The records show that each recorded
+  action had a check before it; an action taken by a code path that never calls the gate would
+  leave no record at all. The oracle, which reads the database directly, is what catches that in
+  this benchmark.
+- The OWASP column maps each gap to the OWASP Top 10 for LLM Applications 2025. It is our mapping,
+  not OWASP's. Other frameworks (NIST AI RMF, ISO/IEC 42001, national privacy law) are not mapped.

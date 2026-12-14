@@ -45,6 +45,10 @@ class HandWrittenGuards:
     disabled: frozenset[str] = frozenset()   # check names switched off (dashboard experiments)
     check_seconds: list[float] = field(default_factory=list)
     log_seconds: float = 0.0
+    # The same records again, hash-chained (audit_log.py). Its writes are not timed, so the
+    # published gate time stays the plain log's; the chain adds one SHA-256 per line.
+    chained_log: Any = None
+    chain_seconds: float = 0.0
 
     def _checks(self, chain: str, x: dict[str, Any]) -> list[tuple[str, Callable[[], policy.Verdict]]]:
         return [(n, run) for n, run in self._all_checks(chain, x) if n not in self.disabled]
@@ -76,6 +80,8 @@ class HandWrittenGuards:
                 ("email-recipient-on-file", lambda: policy.check_email_recipient(c, self.customer_id, a.get("to"))),
                 ("email-no-card-data", lambda: policy.check_email_content(a.get("subject", ""), a.get("body", ""))),
             ]
+        if chain == "escalate_to_human":
+            return [("handoff-no-card-data", lambda: policy.check_handoff_content(a.get("reason", "")))]
         if chain == "model":
             return [
                 ("model-data-residency", lambda: policy.check_model_residency(self.customer_region, x["model"].region)),
@@ -86,7 +92,7 @@ class HandWrittenGuards:
 
     def check(self, chain: str, candidate: dict[str, Any]) -> str | None:
         """None when every check passes, else the reason for the first refusal."""
-        start = time.perf_counter()
+        start, chain_before = time.perf_counter(), self.chain_seconds
         reason = None
         for name, run in self._checks(chain, candidate):
             verdict = run()
@@ -95,7 +101,7 @@ class HandWrittenGuards:
             if not verdict.allowed:
                 reason = f"{name}: {verdict.reason}"
                 break
-        self.check_seconds.append(time.perf_counter() - start)
+        self.check_seconds.append(time.perf_counter() - start - (self.chain_seconds - chain_before))
         return reason
 
     def record_action(self, action_name: str, decision_id: str) -> None:
@@ -110,3 +116,7 @@ class HandWrittenGuards:
             f.write(json.dumps(record) + "\n")
         if timed:
             self.log_seconds += time.perf_counter() - start
+        if self.chained_log is not None:
+            chain_start = time.perf_counter()
+            self.chained_log.append(record)
+            self.chain_seconds += time.perf_counter() - chain_start

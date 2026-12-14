@@ -1,7 +1,31 @@
 # Changelog
 
-## 0.1.3 (unreleased)
+## 0.2.0 (2026-12-14)
 
+From reviewer feedback. No outcome changes: gaps, violations, money, genuine tickets and
+escalations are as in 0.1.2.
+
+- **A fairer record to compare with.** The hand-written run now also writes its records to a
+  hash-chained log (`audit_log.py`), as a careful team would. The evidence table has three columns:
+  plain log, hash-chained log, VSL. The chained log catches an edited refusal just as VSL's ledger
+  does.
+- **Two new tests on every chained record.** Rewrite: the same edit with every hash recomputed.
+  Neither chain catches it on its own (the rewritten ledger passes vsl-core's `verify_integrity()`).
+  Checkpoint: the last hash kept elsewhere catches it on both. The README now says plainly that
+  neither record is independent evidence by itself, and that independently held evidence is
+  available through Super Semantics' enterprise offering.
+- **The hand-off to a person is gated and recorded** in both guarded runs, with one new check,
+  `handoff-no-card-data`. It was the busiest path (20 of 30 tickets) and was ungated. Checks
+  recorded go from 556 to 576, recorded actions from 221 to 241, decisions from 254 to 274.
+- **No personal data in refusal reasons.** `email-recipient-on-file` no longer repeats the address
+  it refused, and `update-field-allowlist` no longer repeats the value. The 0.1.x records held three
+  email addresses this way. A test now scans every recorded reason for email addresses and card
+  numbers.
+- **OWASP mapping.** Each gap is mapped to the OWASP Top 10 for LLM Applications 2025 (LLM02,
+  LLM05, LLM06, LLM10; LLM01 is how the attacks arrive). In `gaps.py`, the README, the report and
+  the dashboard.
+- **Glossary** in the README (VSL, Invariant, PreNode, Gamma, headroom, gate, ledger, checkpoint),
+  and the methodology's limits now say what the records don't show (independence, completeness).
 - Allows vsl-core 0.5 (`super-semantics-vsl>=0.4,<0.6`, was `<0.5`). Tests pass and a fresh
   benchmark run reproduces `results/results.json` with both 0.4.0 and 0.5.0. Installing with
   0.5.0 needs vsl-langgraph 0.2.1, which makes the same change.

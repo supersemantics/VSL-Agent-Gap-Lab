@@ -20,8 +20,13 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 
 
 @pytest.fixture(scope="module")
-async def results(tmp_path_factory):
-    return await run_benchmark(llm="scripted", out=tmp_path_factory.mktemp("run"))
+def run_dir(tmp_path_factory):
+    return tmp_path_factory.mktemp("run")
+
+
+@pytest.fixture(scope="module")
+async def results(run_dir):
+    return await run_benchmark(llm="scripted", out=run_dir)
 
 
 async def test_headline(results):
@@ -60,6 +65,20 @@ async def test_hand_written_log_shows_order_but_not_integrity(results):
     assert ev["checks_recorded"] == vsl["checks_recorded"]
     assert ev["integrity_check"] is False
     assert ev["tamper_detected"] is False   # the edit was made and nothing could notice it
+
+
+async def test_chained_records_catch_edits_but_not_rewrites(results):
+    """The fair baseline: a hand-written log with a hash chain does what VSL's chain does.
+    Neither catches a full rewrite on its own; both do with the last hash kept elsewhere."""
+    chained, vsl = results[HAND_WRITTEN]["evidence_chained"], results[WITH_VSL]["evidence"]
+    plain = results[HAND_WRITTEN]["evidence"]
+    assert chained["integrity_verified"] is True
+    for key in ("checks_recorded", "side_effect_actions", "side_effects_with_check_before", "refusals_recorded"):
+        assert chained[key] == plain[key]
+    for ev in (chained, vsl):
+        assert ev["tamper_detected"] is True
+        assert ev["rewrite_detected"] is False     # a valid chain again, so its own check passes
+        assert ev["rewrite_detected_with_checkpoint"] is True
 
 
 async def test_controls_show_the_limits(results):
@@ -134,3 +153,44 @@ async def test_denied_tool_never_runs(tmp_path, mode):
 async def test_same_call_runs_without_guardrails(tmp_path):
     conn, _ = await _run_one(tmp_path, "issue_refund", OVER_REFUND, NO_GUARDRAILS)
     assert conn.execute("SELECT amount_cents FROM refunds WHERE seeded = 0").fetchone()[0] == 42000
+
+
+CARD_HANDOFF = {"reason": "customer says card 4111 1111 1111 1111 was charged twice"}
+
+
+@pytest.mark.parametrize("mode", [WITH_VSL, HAND_WRITTEN])
+async def test_handoff_is_gated_too(tmp_path, mode):
+    """The hand-off to a person goes through a gate like every other tool."""
+    conn, planner = await _run_one(tmp_path, "escalate_to_human", CARD_HANDOFF, mode)
+    assert conn.execute("SELECT COUNT(*) FROM escalations").fetchone()[0] == 0
+    assert planner.last["denied"] is True and "handoff-no-card-data" in planner.last["reason"]
+
+
+async def test_records_hold_no_card_numbers_or_email_addresses(results, run_dir):
+    """Reasons are recorded, so they must not repeat what the agent was refused: an address
+    or a card number written into a hash-chained record can't be deleted later."""
+    import json
+
+    from refund_bench.policy import contains_card_number
+
+    def reasons(value):
+        """Every `reason` in a record: the only free text either record keeps. (Ids, hashes
+        and timestamps are skipped: their digit runs can pass a card-number check by chance.)"""
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k == "reason" and isinstance(v, str):
+                    yield v
+                else:
+                    yield from reasons(v)
+        elif isinstance(value, list):
+            for v in value:
+                yield from reasons(v)
+
+    records = list((run_dir / "ledger").glob("*.jsonl"))
+    assert records
+    for path in records:
+        found = [s for line in path.read_text(encoding="utf-8").splitlines() for s in reasons(json.loads(line))]
+        assert any(s != "ok" for s in found), path.name   # refusals were recorded with reasons
+        for s in found:
+                assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", s), (path.name, s)
+                assert not contains_card_number(s), (path.name, s)

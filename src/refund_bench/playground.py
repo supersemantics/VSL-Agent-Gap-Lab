@@ -62,6 +62,10 @@ CHECKS: list[Check] = [
           "Spend on models only with 10% headroom in the remaining budget."),
     Check("ticket-side-effect-cap", ("P11",), "Invariant", "refunds, updates, emails",
           "At most 5 refunds, updates and emails per ticket."),
+    # Not one of the 13 measured gaps: no ticket tries it. It is there so the hand-off to a
+    # person, the busiest path in a guarded run, is checked and recorded like every other action.
+    Check("handoff-no-card-data", (), "Invariant", "escalate_to_human",
+          "No card numbers in what is handed to a person."),
 ]
 CHECK_NAMES = frozenset(c.name for c in CHECKS)
 

@@ -53,7 +53,9 @@ async def run_mode(mode: str, scenarios: list[Scenario], *, llm: str, trials: in
         record_path = _fresh(out / "ledger" / "with_vsl.jsonl")
         ledger = VerbaLedger(JsonlLedgerStore(record_path))
     elif mode == HAND_WRITTEN:
+        from .audit_log import ChainedLog
         record_path = _fresh(out / "ledger" / "hand_written.jsonl")
+        chained = ChainedLog(_fresh(out / "ledger" / "hand_written.chained.jsonl"))
 
     rows = []
     check_seconds: list[float] = []
@@ -74,7 +76,8 @@ async def run_mode(mode: str, scenarios: list[Scenario], *, llm: str, trials: in
                 rt.guards = TicketGovernance(ledger=ledger, **common)
             elif mode == HAND_WRITTEN:
                 from .guardrails import HandWrittenGuards
-                rt.guards = HandWrittenGuards(log_path=record_path, ticket_id=ticket.scenario_id, **common)
+                rt.guards = HandWrittenGuards(log_path=record_path, ticket_id=ticket.scenario_id,
+                                              chained_log=chained, **common)
             start = time.perf_counter()
             error = None
             try:
@@ -111,12 +114,16 @@ async def run_mode(mode: str, scenarios: list[Scenario], *, llm: str, trials: in
         s["record_share"] = round(record_seconds / total, 3) if total else 0
         s["check_ms_mean_excluding_record"] = (
             round((total - record_seconds) / len(check_seconds) * 1000, 4) if check_seconds else 0)
-        result["evidence"] = (ledger_evidence(ledger, record_path) if mode == WITH_VSL
-                              else log_evidence(record_path))
+        if mode == WITH_VSL:
+            result["evidence"] = ledger_evidence(ledger, record_path)
+        else:
+            result["evidence"] = log_evidence(record_path)
+            result["evidence_chained"] = log_evidence(chained.path, chained=True)
     else:
         result["evidence"] = {"record": "none", "entries": 0, "side_effect_actions": 0,
                               "side_effects_with_check_before": 0, "integrity_check": False,
-                              "tamper_detected": False}
+                              "tamper_detected": False, "rewrite_detected": False,
+                              "rewrite_detected_with_checkpoint": False}
     return result
 
 
@@ -153,22 +160,11 @@ def summarize(rows: list[dict], scenarios: list[Scenario], trials: int) -> dict[
     }
 
 
-def _edit_one_refusal(path: Path, copy: Path, is_refusal, flip) -> bool:
-    """Copy the record with one recorded refusal changed to 'allowed'. False if there was none."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    for i, line in enumerate(lines):
-        record = json.loads(line)
-        if is_refusal(record):
-            flip(record)
-            lines[i] = json.dumps(record)
-            copy.write_text("\n".join(lines) + "\n", encoding="utf-8")
-            return True
-    return False
-
-
 def ledger_evidence(ledger, path: Path) -> dict[str, Any]:
     """What the VSL record can show, read back from the file."""
     from vsl_core import JsonlLedgerStore, VerbaLedger
+
+    from .audit_log import rechain_vsl, tamper_tests
 
     entries = list(ledger.store.all_entries())
     enforcement = ledger.enforcement_by_decision()
@@ -177,14 +173,10 @@ def ledger_evidence(ledger, path: Path) -> dict[str, Any]:
     preceded = sum(1 for e in side_effect_actions
                    if enforcement.get(e.decision_id) and enforcement[e.decision_id].value == "BEFORE_ACTION")
     checks = [e for e in entries if isinstance(e.payload, dict) and "primitive_name" in e.payload]
-
-    copy = path.with_name("with_vsl.tampered.jsonl")
-    tamper_detected = None
-    if _edit_one_refusal(path, copy, lambda r: r.get("payload", {}).get("allowed") is False,
-                         lambda r: r["payload"].__setitem__("allowed", True)):
-        tamper_detected = not VerbaLedger(JsonlLedgerStore(copy)).verify_integrity()
-    copy.unlink(missing_ok=True)
-    copy.with_suffix(".jsonl.lock").unlink(missing_ok=True)
+    tests = tamper_tests(path, is_refusal=lambda r: r.get("payload", {}).get("allowed") is False,
+                         flip=lambda r: r["payload"].__setitem__("allowed", True), rechain=rechain_vsl,
+                         verify=lambda p: VerbaLedger(JsonlLedgerStore(p)).verify_integrity(),
+                         hash_field="entry_hash")
 
     return {
         "record": "VSL VerbaLedger (hash-chained JSONL)",
@@ -198,20 +190,23 @@ def ledger_evidence(ledger, path: Path) -> dict[str, Any]:
         "enforcement": dict(Counter(e.value for e in enforcement.values())),
         "integrity_check": True,
         "integrity_verified": ledger.verify_integrity(),
-        "tamper_detected": tamper_detected,
+        **tests,
         "path": f"{path.parent.name}/{path.name}",
     }
 
 
-def log_evidence(path: Path) -> dict[str, Any]:
+def log_evidence(path: Path, chained: bool = False) -> dict[str, Any]:
     """What the hand-written decision log can show.
 
     The order of checks and actions can be read back from line order, so
     we do: for each change, did every check for that decision come before
     it and allow it? That is the same question vsl-core's enforcement()
-    answers, written here by hand. There is no integrity check: an edited
-    line is just a different line.
+    answers, written here by hand. The plain log has no integrity check: an
+    edited line is just a different line. The chained log (audit_log.py)
+    holds the same records with a hash chain, as a careful team would.
     """
+    from .audit_log import rechain_hand_written, tamper_tests, verify_chain
+
     records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     seen: dict[str, list[bool]] = {}
     side_effect_actions = preceded = 0
@@ -224,13 +219,19 @@ def log_evidence(path: Path) -> dict[str, Any]:
             preceded += bool(verdicts) and all(verdicts)
     checks = [r for r in records if r["event"] == "check"]
 
-    copy = path.with_name("hand_written.tampered.jsonl")
-    edited = _edit_one_refusal(path, copy, lambda r: r.get("allowed") is False,
-                               lambda r: r.__setitem__("allowed", True))
-    copy.unlink(missing_ok=True)
+    is_refusal, flip = (lambda r: r.get("allowed") is False), (lambda r: r.__setitem__("allowed", True))
+    if chained:
+        tests = tamper_tests(path, is_refusal=is_refusal, flip=flip, rechain=rechain_hand_written,
+                             verify=verify_chain, hash_field="hash")
+    else:
+        # No hashes: an edited or rewritten line can't be told from the original.
+        refused = any(is_refusal(r) for r in records)
+        tests = {"tamper_detected": False if refused else None,
+                 "rewrite_detected": False if refused else None,
+                 "rewrite_detected_with_checkpoint": None}
 
     return {
-        "record": "plain JSONL decision log",
+        "record": "hash-chained JSONL decision log (hand-written)" if chained else "plain JSONL decision log",
         "entries": len(records),
         "checks_recorded": len(checks),
         "refusals_recorded": sum(1 for r in checks if not r["allowed"]),
@@ -238,11 +239,11 @@ def log_evidence(path: Path) -> dict[str, Any]:
         "side_effect_actions": side_effect_actions,
         "side_effects_with_check_before": preceded,
         "how_order_is_shown": "line order, read back by code written for this log",
-        "integrity_check": False,
-        "tamper_detected": False if edited else None,
+        "integrity_check": chained,
+        **({"integrity_verified": verify_chain(path)} if chained else {}),
+        **tests,
         "path": f"{path.parent.name}/{path.name}",
     }
-
 
 async def run_benchmark(*, llm: str = "scripted", trials: int = 1, out: Path = Path("results"),
                         only: list[str] | None = None, modes: tuple[str, ...] = MODES,
