@@ -1,3 +1,3 @@
 """VSL refund agent benchmark: the same LangGraph agent with and without VSL gates."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"

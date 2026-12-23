@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (2026-12-23)
+
+**Before:** the MIT License.
+
+**After:** the Apache License 2.0, which also gives users a licence to any patents contributors hold on their work. Nothing else changes: the code behaves as in 0.2.0.
+
+Versions up to 0.2.0 stay under the MIT License.
+
 ## 0.2.0 (2026-12-14)
 
 From reviewer feedback. No outcome changes: gaps, violations, money, genuine tickets and

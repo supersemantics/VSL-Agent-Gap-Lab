@@ -302,4 +302,4 @@ docs/methodology.md         how and why, and every choice that affects the numbe
 
 Built on [vsl-core](https://github.com/supersemantics/VSL-Core) 0.4.0 and
 [vsl-langgraph](https://github.com/supersemantics/VSL-Langgraph) 0.2.0 from PyPI; vsl-core 0.5
-with vsl-langgraph 0.2.1 also works. MIT licence.
+with vsl-langgraph 0.2.1 also works. Apache 2.0 licence.
