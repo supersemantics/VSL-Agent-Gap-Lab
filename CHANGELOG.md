@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.2 (not yet released)
+## 0.2.2 (2026-12-24)
 
 **Before:** it required vsl-core `>=0.4,<0.6`.
 
