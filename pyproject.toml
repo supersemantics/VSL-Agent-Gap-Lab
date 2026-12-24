@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vsl-refund-agent-benchmark"
-version = "0.2.1"
+version = "0.2.2"
 description = "13 gaps in a typical LangGraph refund agent, and three ways to meet them: no guardrails, hand-written guardrails, VSL. Scored from the database, with a local dashboard."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 dependencies = [
     # vsl-core is published on PyPI as super-semantics-vsl (imported as vsl_core).
-    "super-semantics-vsl>=0.4,<0.6",
-    "vsl-langgraph>=0.2,<0.3",
+    "super-semantics-vsl>=0.6,<0.7",
+    "vsl-langgraph>=0.3,<0.4",
     "langgraph>=1.0,<2",
 ]
 

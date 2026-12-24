@@ -300,6 +300,5 @@ docs/methodology.md         how and why, and every choice that affects the numbe
 - **Checkpoint**: the ledger's last hash. Kept somewhere else, it shows whether the whole ledger
   was rewritten later.
 
-Built on [vsl-core](https://github.com/supersemantics/VSL-Core) 0.4.0 and
-[vsl-langgraph](https://github.com/supersemantics/VSL-Langgraph) 0.2.0 from PyPI; vsl-core 0.5
-with vsl-langgraph 0.2.1 also works. Apache 2.0 licence.
+Built on [vsl-core](https://github.com/supersemantics/VSL-Core) 0.6 and
+[vsl-langgraph](https://github.com/supersemantics/VSL-Langgraph) 0.3 from PyPI. Apache 2.0 licence.

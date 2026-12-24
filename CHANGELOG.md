@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (not yet released)
+
+**Before:** it required vsl-core `>=0.4,<0.6`.
+
+**After:** it requires vsl-core `>=0.6,<0.7` and vsl-langgraph `>=0.3,<0.4`. Nothing else changes.
+
 ## 0.2.1 (2026-12-23)
 
 **Before:** the MIT License.
